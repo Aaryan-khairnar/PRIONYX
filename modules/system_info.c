@@ -1,163 +1,467 @@
 /*
-29.03.2026
-Hostname, kernel version, OS, arch, UID, PID, GID, login name
-This module covers all of it
-*/
- 
+ * system_info1.c
+ *
+ * JSON-output variant of system_info.c. Collects the same host, identity and
+ * process context and writes it to output.json using the module schema from
+ * output.example.json.
+ *
+ * Build standalone:  gcc -Wall -Wextra -O2 system_info1.c -o system_info1
+ * Build as a module: gcc -DSYSTEM_INFO1_NO_MAIN -c system_info1.c
+ */
+
+#define _POSIX_C_SOURCE 200809L
+#define _DEFAULT_SOURCE
+
+#include <errno.h>
+#include <grp.h>
+#include <limits.h>
+#include <pwd.h>
 #include <stdio.h>
+#include <string.h>
+#include <sys/types.h>
+#include <sys/utsname.h>
+#include <time.h>
+#include <unistd.h>
 
-#include <sys/types.h> // That header defines many of the fundamental POSIX data types used across the system.
-#include <sys/utsname.h> // This header gives access to kernel and architecture information through a structure called utsname.
-#include <unistd.h> // This one contains POSIX system calls for interacting with the operating system.
-#include <pwd.h> // retrieve information from password file
-#include <grp.h> // retrieve information from grp file
-
-#include "system_info.h"
-
+#define OUTPUT_PATH "../output.json"
 #define MAX_GROUPS 250
+#define MAX_ERRORS 16
 
-struct systeminfo {
+#define FIELD_SIZE 128
+#define NAME_SIZE 65
+#define ERROR_CODE_SIZE 32
+#define ERROR_TARGET_SIZE 48
+#define ERROR_MSG_SIZE 160
+
+struct module_error {
+    char code[ERROR_CODE_SIZE];
+    char target[ERROR_TARGET_SIZE];
+    char message[ERROR_MSG_SIZE];
+    unsigned int count;
+};
+
+struct error_list {
+    struct module_error items[MAX_ERRORS];
+    size_t count;
+};
+
+struct system_info {
     uid_t uid;
-    char pw_name[50];
-    char pw_dir[100];
-    char pw_shell[100];
-    long hostid;
-    char hostname[100];
-    char loginname[100];
-    pid_t pid;
-    pid_t pgrp;
-    gid_t gid;
-    int group_count;
-    gid_t groups[MAX_GROUPS];
-    char group_names[MAX_GROUPS][50];
     uid_t euid;
+    gid_t gid;
     gid_t egid;
-    pid_t sid;
+    char username[FIELD_SIZE];
+    char home[FIELD_SIZE];
+    char shell[FIELD_SIZE];
+    char login_name[FIELD_SIZE];
+    int have_passwd;
+
+    pid_t pid;
     pid_t ppid;
-    char sysname[65];
-    char nodename[65];
-    char release[65];
-    char version[65];
-    char machine[65];
-} s;
+    pid_t pgrp;
+    pid_t sid;
 
-void infoprintstr(const char *label, const char *value) {
-  printf("[+] %s : %s\n", label, value);
+    char hostname[FIELD_SIZE];
+    long host_id;
+    int have_host_id;
+    char sysname[NAME_SIZE];
+    char nodename[NAME_SIZE];
+    char kernel_release[NAME_SIZE];
+    char kernel_version[NAME_SIZE];
+    char architecture[NAME_SIZE];
+
+    gid_t groups[MAX_GROUPS];
+    char group_names[MAX_GROUPS][NAME_SIZE];
+    size_t group_count;
+
+    char started_at[32];
+    struct error_list errors;
+};
+
+static void copy_field(char *dst, size_t dst_size, const char *src,
+                       const char *fallback)
+{
+    if (src == NULL || src[0] == '\0')
+        src = (fallback != NULL) ? fallback : "unknown";
+
+    snprintf(dst, dst_size, "%s", src);
+    dst[dst_size - 1] = '\0';
 }
-void infoprintnum(const char *label, long value) {
-  printf("[+] %s : %ld\n", label, value);
-}
 
-void run_system_info() {
+static void add_error(struct error_list *list, const char *code,
+                      const char *target, const char *message)
+{
+    size_t i;
+    struct module_error *err;
 
-  s.uid = getuid();
-  infoprintnum("User ID", s.uid);
-  // This is the numeric ID for this user. If this field has the value 0, then
-  // this account has superuser privileges.
-
-  struct passwd *pwd = getpwuid(s.uid);
-  if (pwd != NULL) {
-    snprintf(s.pw_name, sizeof(s.pw_name), "%s", pwd->pw_name);
-    snprintf(s.pw_dir, sizeof(s.pw_dir), "%s", pwd->pw_dir);
-    snprintf(s.pw_shell, sizeof(s.pw_shell), "%s", pwd->pw_shell);
-    infoprintstr("Username", s.pw_name);
-    infoprintstr("Home Directory", s.pw_dir);
-    infoprintstr("Shell", s.pw_shell);
-  }
-  // getpwuid(uid) returns a struct of pointers, these pointers point to the data loaded into memory
-  // directly from /etc/passwd
-  // This struct also points to char *gr_passwd; which is the Encrypted password, but in modern systems it just stores 'x', 
-  // because all passwords are stored in /etc/shadow
-
-  s.hostid = gethostid();
-  infoprintnum("Host ID", s.hostid);
-  // Returns a host identifier (legacy, not reliable on modern systems)
-
-  
-  if(gethostname(s.hostname, sizeof(s.hostname)) == 0){
-      s.hostname[sizeof(s.hostname) - 1] = '\0';
-      infoprintstr("Hostname", s.hostname);
-  } else {
-    snprintf(s.hostname, sizeof(s.hostname), "%s", "Unknown");
-    infoprintstr("Hostname", "Unknown (gethostname failed)");
-  }
-  // Returns Hostname
-
-
-  if(getlogin_r(s.loginname, sizeof(s.loginname)) == 0){
-      s.loginname[sizeof(s.loginname) - 1] = '\0';
-      infoprintstr("Login name", s.loginname);
-  } else {
-    snprintf(s.loginname, sizeof(s.loginname), "%s", "Unknown");
-    infoprintstr("Login name", "Unknown (getlogin_r failed)");
-  }
-  // Login Name: Also known as username, this is the unique name that user must
-  // enter to log in Human readable identifier of numeric User ID
-
-  s.pid = getpid();
-  infoprintnum("Process ID", s.pid);
-  // Current process ID
-
-  s.pgrp = getpgrp();
-  infoprintnum("Process Group ID", s.pgrp);
-  // Returns process group ID of calling process, what groups have access to the process
-
-
-  s.gid = getgid();
-  infoprintnum("User Group ID", s.gid);
-  // returns the group ID of the user who called/invoke the process
-  
-  
-  int n = getgroups(0, NULL);  // returns number of groups
-  if (n > MAX_GROUPS) n = MAX_GROUPS;  // limits n to MAX_GROUPS to make sure of no buffer overflow
-  s.group_count = n;
-  getgroups(n, s.groups); // Saves all the GID's in s.groups 
-  printf("Other Groups user is a part of:\n"); 
-  // Loop for storing group names and printing
-  for(int i=0; i<s.group_count; i++){ 
-    struct group *grp = getgrgid(s.groups[i]);  // get group struct
-    if( grp != NULL){ // if not null
-      snprintf(s.group_names[i], sizeof(s.group_names[i]), "%s", grp->gr_name); // store in the struct
-      printf("%d. %d(%s)\n", i, s.groups[i], s.group_names[i]); // print it out
-    } else{
-      snprintf(s.group_names[i], sizeof(s.group_names[i]), "%s", "Unknown"); // store Unknown in the struct
-      infoprintstr("Name", "Unknown"); // print unknown
+    for (i = 0; i < list->count; ++i) {
+        if (strcmp(list->items[i].target, target) == 0 &&
+            strcmp(list->items[i].code, code) == 0) {
+            if (list->items[i].count < UINT_MAX)
+                ++list->items[i].count;
+            return;
+        }
     }
-  }
-  // Returns all the groups in which the user belongs to
 
-  s.euid = geteuid();
-  infoprintnum("Effective User ID", s.euid);
-  // Returns effective User ID
+    if (list->count >= MAX_ERRORS)
+        return;
 
-  s.egid = getegid();
-  infoprintnum("Effective Group ID", s.egid);
-  // Returns effective Host ID
-
-  s.sid = getsid(s.pid);
-  infoprintnum("Session leader process group ID", s.sid);
-  // Session leader Process Group ID
-  
-  // for parents
-  s.ppid = getppid();
-  infoprintnum("Parent Process ID", s.ppid);
-
-  // system and kernel info
-  struct utsname u;
-  if (uname(&u) == 0) {
-    snprintf(s.sysname, sizeof(s.sysname), "%s", u.sysname);
-    snprintf(s.nodename, sizeof(s.nodename), "%s", u.nodename);
-    snprintf(s.release, sizeof(s.release), "%s", u.release);
-    snprintf(s.version, sizeof(s.version), "%s", u.version);
-    snprintf(s.machine, sizeof(s.machine), "%s", u.machine);
-    infoprintstr("System Name", s.sysname);
-    infoprintstr("Node Name", s.nodename);
-    infoprintstr("Kernel Release", s.release);
-    infoprintstr("Kernel Version", s.version);
-    infoprintstr("Architecture", s.machine);
-  }
-
-  if(s.euid == 0){
-    printf("[!] Running as root — extended checks enabled\n");
-  }
+    err = &list->items[list->count];
+    copy_field(err->code, sizeof(err->code), code, "EIO");
+    copy_field(err->target, sizeof(err->target), target, "unknown");
+    copy_field(err->message, sizeof(err->message), message, "unknown");
+    err->count = 1;
+    ++list->count;
 }
+
+static void format_utc_now(char *buf, size_t size)
+{
+    time_t now = time(NULL);
+    struct tm utc;
+
+    if (now == (time_t)-1 || gmtime_r(&now, &utc) == NULL) {
+        copy_field(buf, size, NULL, "unknown");
+        return;
+    }
+
+    if (strftime(buf, size, "%Y-%m-%dT%H:%M:%SZ", &utc) == 0)
+        copy_field(buf, size, NULL, "unknown");
+}
+
+static void collect_system_info(struct system_info *info)
+{
+    struct passwd *pwd;
+    struct utsname uts;
+    struct group *grp;
+    char errbuf[ERROR_MSG_SIZE];
+    int saved_errno;
+    int requested;
+    int got;
+    size_t i;
+
+    memset(info, 0, sizeof(*info));
+    format_utc_now(info->started_at, sizeof(info->started_at));
+
+    info->uid = getuid();
+    info->euid = geteuid();
+    info->gid = getgid();
+    info->egid = getegid();
+    info->pid = getpid();
+    info->ppid = getppid();
+    info->pgrp = getpgrp();
+
+    errno = 0;
+    info->sid = getsid(0);
+    if (info->sid == (pid_t)-1) {
+        saved_errno = errno;
+        snprintf(errbuf, sizeof(errbuf), "getsid failed: %s",
+                 saved_errno ? strerror(saved_errno) : "unknown error");
+        add_error(&info->errors, "EINVAL", "getsid", errbuf);
+    }
+
+    errno = 0;
+    pwd = getpwuid(info->uid);
+    if (pwd != NULL) {
+        info->have_passwd = 1;
+        copy_field(info->username, sizeof(info->username), pwd->pw_name, "unknown");
+        copy_field(info->home, sizeof(info->home), pwd->pw_dir, "unknown");
+        copy_field(info->shell, sizeof(info->shell), pwd->pw_shell, "unknown");
+    } else {
+        saved_errno = errno;
+        copy_field(info->username, sizeof(info->username), NULL, "unknown");
+        copy_field(info->home, sizeof(info->home), NULL, "unknown");
+        copy_field(info->shell, sizeof(info->shell), NULL, "unknown");
+        snprintf(errbuf, sizeof(errbuf),
+                 "no passwd entry for uid %ld: %s", (long)info->uid,
+                 saved_errno ? strerror(saved_errno) : "not found");
+        add_error(&info->errors, "ENOENT", "getpwuid", errbuf);
+    }
+
+    if (getlogin_r(info->login_name, sizeof(info->login_name)) == 0) {
+        info->login_name[sizeof(info->login_name) - 1] = '\0';
+        if (info->login_name[0] == '\0')
+            copy_field(info->login_name, sizeof(info->login_name),
+                       info->have_passwd ? info->username : NULL, "unknown");
+    } else {
+        copy_field(info->login_name, sizeof(info->login_name),
+                   info->have_passwd ? info->username : NULL, "unknown");
+    }
+
+    errno = 0;
+    info->host_id = gethostid();
+    if (info->host_id == -1) {
+        info->have_host_id = 0;
+        add_error(&info->errors, "ENOSYS", "gethostid",
+                  "host identifier unavailable (gethostid returned -1)");
+    } else {
+        info->have_host_id = 1;
+    }
+
+    errno = 0;
+    if (gethostname(info->hostname, sizeof(info->hostname)) == 0) {
+        info->hostname[sizeof(info->hostname) - 1] = '\0';
+        if (info->hostname[0] == '\0')
+            copy_field(info->hostname, sizeof(info->hostname), NULL, "unknown");
+    } else {
+        saved_errno = errno;
+        copy_field(info->hostname, sizeof(info->hostname), NULL, "unknown");
+        snprintf(errbuf, sizeof(errbuf), "gethostname failed: %s",
+                 saved_errno ? strerror(saved_errno) : "unknown error");
+        add_error(&info->errors, "EINVAL", "gethostname", errbuf);
+    }
+
+    errno = 0;
+    if (uname(&uts) == 0) {
+        copy_field(info->sysname, sizeof(info->sysname), uts.sysname, "unknown");
+        copy_field(info->nodename, sizeof(info->nodename), uts.nodename, "unknown");
+        copy_field(info->kernel_release, sizeof(info->kernel_release),
+                   uts.release, "unknown");
+        copy_field(info->kernel_version, sizeof(info->kernel_version),
+                   uts.version, "unknown");
+        copy_field(info->architecture, sizeof(info->architecture),
+                   uts.machine, "unknown");
+    } else {
+        saved_errno = errno;
+        copy_field(info->sysname, sizeof(info->sysname), NULL, "unknown");
+        copy_field(info->nodename, sizeof(info->nodename), NULL, "unknown");
+        copy_field(info->kernel_release, sizeof(info->kernel_release), NULL, "unknown");
+        copy_field(info->kernel_version, sizeof(info->kernel_version), NULL, "unknown");
+        copy_field(info->architecture, sizeof(info->architecture), NULL, "unknown");
+        snprintf(errbuf, sizeof(errbuf), "uname failed: %s",
+                 saved_errno ? strerror(saved_errno) : "unknown error");
+        add_error(&info->errors, "EINVAL", "uname", errbuf);
+    }
+
+    errno = 0;
+    requested = getgroups(0, NULL);
+    if (requested < 0) {
+        saved_errno = errno;
+        snprintf(errbuf, sizeof(errbuf), "getgroups count failed: %s",
+                 saved_errno ? strerror(saved_errno) : "unknown error");
+        add_error(&info->errors, "EINVAL", "getgroups", errbuf);
+        requested = 0;
+    } else if (requested > MAX_GROUPS) {
+        add_error(&info->errors, "ERANGE", "getgroups",
+                  "supplementary group list truncated to 250 entries");
+        requested = MAX_GROUPS;
+    }
+
+    info->group_count = 0;
+    if (requested > 0) {
+        errno = 0;
+        got = getgroups(requested, info->groups);
+        if (got < 0) {
+            saved_errno = errno;
+            snprintf(errbuf, sizeof(errbuf), "getgroups fetch failed: %s",
+                     saved_errno ? strerror(saved_errno) : "unknown error");
+            add_error(&info->errors, "EINVAL", "getgroups", errbuf);
+        } else {
+            info->group_count = (size_t)got;
+        }
+    }
+
+    for (i = 0; i < info->group_count; ++i) {
+        grp = getgrgid(info->groups[i]);
+        copy_field(info->group_names[i], sizeof(info->group_names[i]),
+                   (grp != NULL) ? grp->gr_name : NULL, "unknown");
+    }
+}
+
+static void json_write_string(FILE *f, const char *s)
+{
+    const unsigned char *p = (const unsigned char *)s;
+
+    fputc('"', f);
+    while (*p != '\0') {
+        switch (*p) {
+        case '"':  fputs("\\\"", f); break;
+        case '\\': fputs("\\\\", f); break;
+        case '\b': fputs("\\b", f); break;
+        case '\f': fputs("\\f", f); break;
+        case '\n': fputs("\\n", f); break;
+        case '\r': fputs("\\r", f); break;
+        case '\t': fputs("\\t", f); break;
+        default:
+            if (*p < 0x20)
+                fprintf(f, "\\u%04x", (unsigned int)*p);
+            else
+                fputc((int)*p, f);
+            break;
+        }
+        ++p;
+    }
+    fputc('"', f);
+}
+
+static const char *module_status(const struct system_info *info)
+{
+    return (info->errors.count == 0) ? "ok" : "partial";
+}
+
+static void write_errors(FILE *f, const struct system_info *info)
+{
+    size_t i;
+    const struct module_error *err;
+
+    if (info->errors.count == 0) {
+        fputs("      \"errors\": [],\n", f);
+        return;
+    }
+
+    fputs("      \"errors\": [\n", f);
+    for (i = 0; i < info->errors.count; ++i) {
+        err = &info->errors.items[i];
+        fputs("        {\n", f);
+        fputs("          \"code\": ", f);
+        json_write_string(f, err->code);
+        fputs(",\n          \"target\": ", f);
+        json_write_string(f, err->target);
+        fputs(",\n          \"message\": ", f);
+        json_write_string(f, err->message);
+        fprintf(f, ",\n          \"count\": %u\n", err->count);
+        fputs("        }", f);
+        if (i + 1 < info->errors.count)
+            fputc(',', f);
+        fputc('\n', f);
+    }
+    fputs("      ],\n", f);
+}
+
+static void write_identity(FILE *f, const struct system_info *info)
+{
+    size_t i;
+
+    fputs("        \"identity\": {\n", f);
+    fprintf(f, "          \"uid\": %ld,\n", (long)info->uid);
+    fprintf(f, "          \"euid\": %ld,\n", (long)info->euid);
+    fprintf(f, "          \"gid\": %ld,\n", (long)info->gid);
+    fprintf(f, "          \"egid\": %ld,\n", (long)info->egid);
+    fputs("          \"username\": ", f);
+    json_write_string(f, info->username);
+    fputs(",\n          \"home\": ", f);
+    json_write_string(f, info->home);
+    fputs(",\n          \"shell\": ", f);
+    json_write_string(f, info->shell);
+    fputs(",\n          \"login_name\": ", f);
+    json_write_string(f, info->login_name);
+    fputs(",\n", f);
+
+    if (info->group_count == 0) {
+        fputs("          \"groups\": []\n", f);
+    } else {
+        fputs("          \"groups\": [\n", f);
+        for (i = 0; i < info->group_count; ++i) {
+            fprintf(f, "            { \"gid\": %ld, \"name\": ",
+                    (long)info->groups[i]);
+            json_write_string(f, info->group_names[i]);
+            fputs(" }", f);
+            if (i + 1 < info->group_count)
+                fputc(',', f);
+            fputc('\n', f);
+        }
+        fputs("          ]\n", f);
+    }
+    fputs("        },\n", f);
+}
+
+static void write_process_context(FILE *f, const struct system_info *info)
+{
+    fputs("        \"process_context\": {\n", f);
+    fprintf(f, "          \"pid\": %ld,\n", (long)info->pid);
+    fprintf(f, "          \"ppid\": %ld,\n", (long)info->ppid);
+    fprintf(f, "          \"pgrp\": %ld,\n", (long)info->pgrp);
+    fprintf(f, "          \"sid\": %ld\n", (long)info->sid);
+    fputs("        },\n", f);
+}
+
+static void write_host(FILE *f, const struct system_info *info)
+{
+    fputs("        \"host\": {\n", f);
+    fputs("          \"hostname\": ", f);
+    json_write_string(f, info->hostname);
+    fputs(",\n          \"host_id\": ", f);
+    if (info->have_host_id)
+        fprintf(f, "%ld", info->host_id);
+    else
+        fputs("null", f);
+    fputs(",\n          \"sysname\": ", f);
+    json_write_string(f, info->sysname);
+    fputs(",\n          \"nodename\": ", f);
+    json_write_string(f, info->nodename);
+    fputs(",\n          \"kernel_release\": ", f);
+    json_write_string(f, info->kernel_release);
+    fputs(",\n          \"kernel_version\": ", f);
+    json_write_string(f, info->kernel_version);
+    fputs(",\n          \"architecture\": ", f);
+    json_write_string(f, info->architecture);
+    fputs("\n        }\n", f);
+}
+
+static int write_json(const struct system_info *info, const char *path,
+                      int *saved_errno)
+{
+    FILE *f = fopen(path, "w");
+
+    if (f == NULL) {
+        *saved_errno = errno;
+        return -1;
+    }
+
+    fputs("{\n", f);
+    fputs("  \"schema_version\": \"0.1.0\",\n", f);
+    fputs("  \"tool\": { \"name\": \"PRIONYX\", \"version\": \"0.1\" },\n", f);
+    fputs("  \"modules\": {\n", f);
+    fputs("    \"system_info\": {\n", f);
+    fprintf(f, "      \"status\": \"%s\",\n", module_status(info));
+    fputs("      \"started_at\": ", f);
+    json_write_string(f, info->started_at);
+    fputs(",\n", f);
+    write_errors(f, info);
+    fputs("      \"data\": {\n", f);
+    write_identity(f, info);
+    write_process_context(f, info);
+    write_host(f, info);
+    fputs("      }\n", f);
+    fputs("    }\n", f);
+    fputs("  }\n", f);
+    fputs("}\n", f);
+
+    if (ferror(f)) {
+        *saved_errno = (errno != 0) ? errno : EIO;
+        fclose(f);
+        return -1;
+    }
+    if (fclose(f) != 0) {
+        *saved_errno = errno;
+        return -1;
+    }
+
+    *saved_errno = 0;
+    return 0;
+}
+
+int run_system_info_json(const char *path)
+{
+    struct system_info info;
+    int saved_errno;
+
+    if (path == NULL || path[0] == '\0')
+        path = OUTPUT_PATH;
+
+    collect_system_info(&info);
+
+    if (write_json(&info, path, &saved_errno) != 0) {
+        fprintf(stderr, "[-] Failed to write %s: %s\n", path,
+                strerror(saved_errno));
+        return -1;
+    }
+
+    return 0;
+}
+
+#ifndef SYSTEM_INFO1_NO_MAIN
+int main(void)
+{
+    return (run_system_info_json(OUTPUT_PATH) == 0) ? 0 : 1;
+}
+#endif

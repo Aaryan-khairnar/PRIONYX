@@ -1,0 +1,2143 @@
+{
+  "schema_version": "0.1.0",
+  "tool": { "name": "PRIONYX", "version": "0.1" },
+  "modules": {
+    "file_perm_enum": {
+      "status": "ok",
+      "started_at": "2026-11-23T11:47:01Z",
+      "errors": [],
+      "data": {
+        "stats": { "dirs_visited": 1, "files_seen": 874, "files_flagged": 15, "mounts_skipped": 0, "roots_skipped": 0,
+                   "risk_summary": { "high": 0, "medium": 0, "low": 15 } },
+        "files": [
+          { "id": "file:/usr/bin/chage", "path": "/usr/bin/chage",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 74536, "nlink": 1,
+            "mtime": "2026-04-29T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98334,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/chfn", "path": "/usr/bin/chfn",
+            "mode": "4711", "owner_uid": 0, "owner_gid": 0, "size": 28152, "nlink": 1,
+            "mtime": "2026-06-16T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98343,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/chsh", "path": "/usr/bin/chsh",
+            "mode": "4711", "owner_uid": 0, "owner_gid": 0, "size": 28080, "nlink": 1,
+            "mtime": "2026-06-16T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98353,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/fusermount3", "path": "/usr/bin/fusermount3",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 40472, "nlink": 1,
+            "mtime": "2026-03-19T00:00:00Z", "ctime": "2026-07-20T10:02:20Z", "atime": "2026-09-17T07:51:02Z",
+            "device": 58, "inode": 128183,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/gpasswd", "path": "/usr/bin/gpasswd",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 74032, "nlink": 1,
+            "mtime": "2026-04-29T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98485,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/mount", "path": "/usr/bin/mount",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 48744, "nlink": 1,
+            "mtime": "2026-06-16T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98600,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/newgrp", "path": "/usr/bin/newgrp",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 42120, "nlink": 1,
+            "mtime": "2026-04-29T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98606,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/pam_timestamp_check", "path": "/usr/bin/pam_timestamp_check",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 19792, "nlink": 1,
+            "mtime": "2026-07-08T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98622,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/passwd", "path": "/usr/bin/passwd",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 91424, "nlink": 1,
+            "mtime": "2026-04-29T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98643,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/pkexec", "path": "/usr/bin/pkexec",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 27992, "nlink": 1,
+            "mtime": "2026-03-27T00:00:00Z", "ctime": "2026-07-20T10:02:20Z", "atime": "2026-09-17T07:51:02Z",
+            "device": 58, "inode": 127720,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/staprun", "path": "/usr/bin/staprun",
+            "mode": "4110", "owner_uid": 0, "owner_gid": 156, "size": 103016, "nlink": 1,
+            "mtime": "2026-05-01T00:00:00Z", "ctime": "2026-08-18T05:17:38Z", "atime": "2026-09-17T07:51:02Z",
+            "device": 58, "inode": 1237339,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/su", "path": "/usr/bin/su",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 57176, "nlink": 1,
+            "mtime": "2026-06-16T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98794,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/sudo", "path": "/usr/bin/sudo",
+            "mode": "4111", "owner_uid": 0, "owner_gid": 0, "size": 211088, "nlink": 1,
+            "mtime": "2026-04-14T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98796,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/umount", "path": "/usr/bin/umount",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 36352, "nlink": 1,
+            "mtime": "2026-06-16T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98838,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] },
+          { "id": "file:/usr/bin/unix_chkpwd", "path": "/usr/bin/unix_chkpwd",
+            "mode": "4755", "owner_uid": 0, "owner_gid": 0, "size": 28176, "nlink": 1,
+            "mtime": "2026-07-08T00:00:00Z", "ctime": "2026-07-20T09:40:32Z", "atime": "2026-09-17T07:51:01Z",
+            "device": 58, "inode": 98845,
+            "score": 2, "severity": "low", "issues": [{ "tag": "SUID_ROOT", "weight": 2 }] }
+        ]
+      }
+    },
+    "system_info": {
+      "status": "ok",
+      "started_at": "2026-11-23T11:47:01Z",
+      "errors": [],
+      "data": {
+        "identity": {
+          "uid": 1000,
+          "euid": 1000,
+          "gid": 1000,
+          "egid": 1000,
+          "username": "indra",
+          "home": "/home/indra/Projects",
+          "shell": "/usr/bin/bash",
+          "login_name": "indra",
+          "groups": [
+            { "gid": 10, "name": "wheel" },
+            { "gid": 1000, "name": "indra" },
+            { "gid": 65534, "name": "nobody" }
+          ]
+        },
+        "process_context": {
+          "pid": 261073,
+          "ppid": 261071,
+          "pgrp": 261071,
+          "sid": 261071
+        },
+        "host": {
+          "hostname": "vajra",
+          "host_id": 1846171574,
+          "sysname": "Linux",
+          "nodename": "vajra",
+          "kernel_release": "7.2.13-200.fc44.x86_64",
+          "kernel_version": "#1 SMP PREEMPT_DYNAMIC Mon Oct 26 18:54:52 UTC 2026",
+          "architecture": "x86_64"
+        }
+      }
+    },
+    "env_scan": {
+      "status": "ok",
+      "started_at": "2026-11-23T11:47:01Z",
+      "errors": [],
+      "data": {
+        "source": { "type": "self", "pid": 261074 },
+        "total": 62,
+        "vars": [
+          { "key": "LOGNAME", "value": "indra", "importance": "high" },
+          { "key": "HOME", "value": "/home/indra/Projects", "importance": "high" },
+          { "key": "USER", "value": "indra", "importance": "high" },
+          { "key": "PATH", "value": "/home/indra/Projects/.opencode/bin:/home/indra/Projects/.config/Code/User/globalStorage/github.copilot-chat/debugCommand:/home/indra/Projects/.config/Code/User/globalStorage/github.copilot-chat/copilotCli:/home/indra/Projects/.opencode/bin:/home/indra/Projects/.local/bin:/home/indra/Projects/bin:/usr/local/bin:/usr/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin:/bin", "importance": "high" },
+          { "key": "DISPLAY", "value": ":0", "importance": "interesting" },
+          { "key": "XDG_RUNTIME_DIR", "value": "/run/user/1000", "importance": "interesting" },
+          { "key": "DBUS_SESSION_BUS_ADDRESS", "value": "unix:path=/run/user/1000/bus", "importance": "interesting" },
+          { "key": "SHELL", "value": "/usr/bin/bash", "importance": "low" },
+          { "key": "COLORTERM", "value": "truecolor", "importance": "low" },
+          { "key": "XDG_CONFIG_DIRS", "value": "/etc/xdg", "importance": "low" },
+          { "key": "HISTCONTROL", "value": "ignoredups", "importance": "low" },
+          { "key": "TERM_PROGRAM_VERSION", "value": "1.129.1", "importance": "low" },
+          { "key": "COPILOT_DEBUG_NONCE", "value": "304ce91555842a93fe9831c5bd2ad460", "importance": "low" },
+          { "key": "HISTSIZE", "value": "1000", "importance": "low" },
+          { "key": "HOSTNAME", "value": "vajra", "importance": "low" },
+          { "key": "I3SOCK", "value": "/run/user/1000/sway-ipc.1000.3525.sock", "importance": "low" },
+          { "key": "VSCODE_GIT_EDITOR_EXTRA_ARGS", "value": "", "importance": "low" },
+          { "key": "XDG_DATA_HOME", "value": "/home/indra/Projects/.local/share", "importance": "low" },
+          { "key": "XDG_CONFIG_HOME", "value": "/home/indra/Projects/.config", "importance": "low" },
+          { "key": "AGENT", "value": "1", "importance": "low" },
+          { "key": "DISTROBOX_ENTER_PATH", "value": "/usr/bin/distrobox-enter", "importance": "low" },
+          { "key": "VSCODE_GIT_EDITOR_MAIN", "value": "/usr/share/code/resources/app/extensions/git/dist/git-editor-main.js", "importance": "low" },
+          { "key": "NO_AT_BRIDGE", "value": "1", "importance": "low" },
+          { "key": "VSCODE_GIT_EDITOR_NODE", "value": "/usr/share/code/code", "importance": "low" },
+          { "key": "XCURSOR_SIZE", "value": "24", "importance": "low" },
+          { "key": "GPG_TTY", "value": "/dev/pts/0", "importance": "low" },
+          { "key": "EDITOR", "value": "/usr/bin/nano", "importance": "low" },
+          { "key": "PWD", "value": "/home/indra/Projects/PRIONYX/modules", "importance": "low" },
+          { "key": "XDG_SESSION_TYPE", "value": "wayland", "importance": "low" },
+          { "key": "VSCODE_GIT_ASKPASS_NODE", "value": "/usr/share/code/code", "importance": "low" },
+          { "key": "container", "value": "podman", "importance": "low" },
+          { "key": "OPENCODE_PID", "value": "136441", "importance": "low" },
+          { "key": "OPENCODE", "value": "1", "importance": "low" },
+          { "key": "LANG", "value": "en_US.UTF-8", "importance": "low" },
+          { "key": "LS_COLORS", "value": "rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=01;37;41:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.7z=01;31:*.ace=01;31:*.alz=01;31:*.apk=01;31:*.arc=01;31:*.arj=01;31:*.bz=01;31:*.bz2=01;31:*.cab=01;31:*.cpio=01;31:*.crate=01;31:*.deb=01;31:*.drpm=01;31:*.dwm=01;31:*.dz=01;31:*.ear=01;31:*.egg=01;31:*.esd=01;31:*.gz=01;31:*.jar=01;31:*.lha=01;31:*.lrz=01;31:*.lz=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.lzo=01;31:*.pyz=01;31:*.rar=01;31:*.rpm=01;31:*.rz=01;31:*.sar=01;31:*.swm=01;31:*.t7z=01;31:*.tar=01;31:*.taz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tgz=01;31:*.tlz=01;31:*.txz=01;31:*.tz=01;31:*.tzo=01;31:*.tzst=01;31:*.udeb=01;31:*.war=01;31:*.whl=01;31:*.wim=01;31:*.xz=01;31:*.z=01;31:*.zip=01;31:*.zoo=01;31:*.zst=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.jxl=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=01;36:*.au=01;36:*.flac=01;36:*.m4a=01;36:*.mid=01;36:*.midi=01;36:*.mka=01;36:*.mp3=01;36:*.mpc=01;36:*.ogg=01;36:*.ra=01;36:*.wav=01;36:*.oga=01;36:*.opus=01;36:*.spx=01;36:*.xspf=01;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:", "importance": "low" },
+          { "key": "SWAYSOCK", "value": "/run/user/1000/sway-ipc.1000.3525.sock", "importance": "low" },
+          { "key": "WAYLAND_DISPLAY", "value": "wayland-1", "importance": "low" },
+          { "key": "GIT_ASKPASS", "value": "/usr/share/code/resources/app/extensions/git/dist/askpass.sh", "importance": "low" },
+          { "key": "CHROME_DESKTOP", "value": "code.desktop", "importance": "low" },
+          { "key": "CONTAINER_ID", "value": "dev", "importance": "low" },
+          { "key": "XDG_CACHE_HOME", "value": "/home/indra/Projects/.cache", "importance": "low" },
+          { "key": "VSCODE_GIT_ASKPASS_EXTRA_ARGS", "value": "", "importance": "low" },
+          { "key": "VSCODE_PYTHON_AUTOACTIVATE_GUARD", "value": "1", "importance": "low" },
+          { "key": "TERM", "value": "xterm-256color", "importance": "low" },
+          { "key": "LESSOPEN", "value": "||/usr/bin/lesspipe.sh %s", "importance": "low" },
+          { "key": "VSCODE_GIT_IPC_HANDLE", "value": "/run/user/1000/vscode-git-b3b9f1c846.sock", "importance": "low" },
+          { "key": "DISTROBOX_HOST_HOME", "value": "/home/indra", "importance": "low" },
+          { "key": "SHLVL", "value": "3", "importance": "low" },
+          { "key": "GIT_EDITOR", "value": "\"/usr/share/code/resources/app/extensions/git/dist/git-editor.sh\"", "importance": "low" },
+          { "key": "XDG_SESSION_ID", "value": "2", "importance": "low" },
+          { "key": "TERMINFO_DIRS", "value": "/usr/share/terminfo:/run/host/usr/share/terminfo", "importance": "low" },
+          { "key": "XDG_STATE_HOME", "value": "/home/indra/Projects/.local/state", "importance": "low" },
+          { "key": "FC_FONTATIONS", "value": "1", "importance": "low" },
+          { "key": "DEBUGINFOD_URLS", "value": "ima:enforcing https://debuginfod.fedoraproject.org/ ima:ignore ", "importance": "low" },
+          { "key": "DEBUGINFOD_IMA_CERT_PATH", "value": "/etc/keys/ima:", "importance": "low" },
+          { "key": "VSCODE_GIT_ASKPASS_MAIN", "value": "/usr/share/code/resources/app/extensions/git/dist/askpass-main.js", "importance": "low" },
+          { "key": "XDG_DATA_DIRS", "value": "/home/indra/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share", "importance": "low" },
+          { "key": "GDK_BACKEND", "value": "wayland", "importance": "low" },
+          { "key": "MAIL", "value": "/var/spool/mail/indra", "importance": "low" },
+          { "key": "OLDPWD", "value": "/home/indra/Projects/PRIONYX", "importance": "low" },
+          { "key": "TERM_PROGRAM", "value": "vscode", "importance": "low" },
+          { "key": "_", "value": "/tmp/opencode/env_scan1", "importance": "low" }
+        ]
+      }
+    },
+    "process_scan": {
+      "status": "partial",
+      "started_at": "2026-11-23T12:07:09Z",
+      "errors": [
+        {
+          "code": "EACCES",
+          "target": "/proc/1/exe",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/1/cwd",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/1/fd",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/2/exe",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/2/cwd",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/2/fd",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/3/exe",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/3/cwd",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/3/fd",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/4/exe",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/4/cwd",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/4/fd",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/5/exe",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/5/cwd",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/5/fd",
+          "message": "Permission denied",
+          "count": 1
+        },
+        {
+          "code": "EACCES",
+          "target": "/proc/6/exe",
+          "message": "Permission denied",
+          "count": 1
+        }
+      ],
+      "data": {
+        "stats": {
+          "seen": 507,
+          "flagged": 72,
+          "skipped_not_interesting": 435,
+          "unreadable_fields": 198
+        },
+        "risk_summary": { "high": 0, "medium": 1, "low": 71 },
+        "processes": [
+          {
+            "id": "proc:313060:724927",
+            "pid": 313060, "ppid": 313054, "uid": 1000,
+            "name": "process_scan1",
+            "state": "R",
+            "threads": 1,
+            "start_ticks": 724927, "start_time": "2026-11-23T12:07:09Z",
+            "binpath": "/tmp/opencode/process_scan1",
+            "cwd": "/home/indra/Projects/PRIONYX/modules",
+            "cmdline": "/tmp/opencode/process_scan1",
+            "argv": [
+              "/tmp/opencode/process_scan1"
+            ],
+            "fd_count": 5, "score": 4, "severity": "medium",
+            "issues": [{ "tag": "TMP_EXEC", "weight": 4 }],
+            "links": {
+              "network": [],
+              "files": [
+                "/tmp/opencode/process_scan1"
+              ],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2154:7343",
+            "pid": 2154, "ppid": 1, "uid": 65534,
+            "name": "systemd-journal",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7343, "start_time": "2026-11-23T10:07:33Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/systemd/systemd-journald",
+            "argv": [
+              "/usr/lib/systemd/systemd-journald"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2183:7348",
+            "pid": 2183, "ppid": 1, "uid": 65534,
+            "name": "systemd-userdbd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7348, "start_time": "2026-11-23T10:07:33Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/systemd/systemd-userdbd",
+            "argv": [
+              "/usr/lib/systemd/systemd-userdbd"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2190:7354",
+            "pid": 2190, "ppid": 1, "uid": 65534,
+            "name": "systemd-resolve",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7354, "start_time": "2026-11-23T10:07:33Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/systemd/systemd-resolved",
+            "argv": [
+              "/usr/lib/systemd/systemd-resolved"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2195:7357",
+            "pid": 2195, "ppid": 1, "uid": 65534,
+            "name": "systemd-udevd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7357, "start_time": "2026-11-23T10:07:33Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/systemd/systemd-udevd",
+            "argv": [
+              "/usr/lib/systemd/systemd-udevd"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2253:7366",
+            "pid": 2253, "ppid": 1, "uid": 65534,
+            "name": "systemd-oomd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7366, "start_time": "2026-11-23T10:07:33Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/systemd/systemd-oomd",
+            "argv": [
+              "/usr/lib/systemd/systemd-oomd"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2385:7455",
+            "pid": 2385, "ppid": 1, "uid": 65534,
+            "name": "auditd",
+            "state": "S",
+            "threads": 3,
+            "start_ticks": 7455, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/auditd",
+            "argv": [
+              "/usr/bin/auditd"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2413:7457",
+            "pid": 2413, "ppid": 1, "uid": 65534,
+            "name": "dbus-broker-lau",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7457, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/dbus-broker-launch --scope system --audit",
+            "argv": [
+              "/usr/bin/dbus-broker-launch",
+              "--scope",
+              "system",
+              "--audit"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2423:7461",
+            "pid": 2423, "ppid": 1, "uid": 65534,
+            "name": "avahi-daemon",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7461, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "avahi-daemon: running [vajra.local]",
+            "argv": [
+              "avahi-daemon: running [vajra.local]"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2424:7461",
+            "pid": 2424, "ppid": 1, "uid": 65534,
+            "name": "bluetoothd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7461, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/libexec/bluetooth/bluetoothd",
+            "argv": [
+              "/usr/libexec/bluetooth/bluetoothd"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2432:7462",
+            "pid": 2432, "ppid": 1, "uid": 65534,
+            "name": "firewalld",
+            "state": "S",
+            "threads": 2,
+            "start_ticks": 7462, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/python3 -sP /usr/bin/firewalld --nofork --nopid",
+            "argv": [
+              "/usr/bin/python3",
+              "-sP",
+              "/usr/bin/firewalld",
+              "--nofork",
+              "--nopid"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2433:7462",
+            "pid": 2433, "ppid": 1, "uid": 65534,
+            "name": "intel_lpmd",
+            "state": "S",
+            "threads": 5,
+            "start_ticks": 7462, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/intel_lpmd --systemd --dbus-enable",
+            "argv": [
+              "/usr/bin/intel_lpmd",
+              "--systemd",
+              "--dbus-enable"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2434:7463",
+            "pid": 2434, "ppid": 1, "uid": 65534,
+            "name": "irqbalance",
+            "state": "S",
+            "threads": 2,
+            "start_ticks": 7463, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/irqbalance",
+            "argv": [
+              "/usr/sbin/irqbalance"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2439:7463",
+            "pid": 2439, "ppid": 1, "uid": 65534,
+            "name": "chronyd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7463, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/chronyd -n -F 2",
+            "argv": [
+              "/usr/sbin/chronyd",
+              "-n",
+              "-F",
+              "2"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2447:7464",
+            "pid": 2447, "ppid": 1, "uid": 65534,
+            "name": "mcelog",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7464, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/mcelog --daemon --foreground",
+            "argv": [
+              "/usr/sbin/mcelog",
+              "--daemon",
+              "--foreground"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2460:7465",
+            "pid": 2460, "ppid": 1, "uid": 65534,
+            "name": "polkitd",
+            "state": "S",
+            "threads": 4,
+            "start_ticks": 7465, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/polkit-1/polkitd --no-debug --log-level=notice",
+            "argv": [
+              "/usr/lib/polkit-1/polkitd",
+              "--no-debug",
+              "--log-level=notice"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2466:7465",
+            "pid": 2466, "ppid": 1, "uid": 65534,
+            "name": "rtkit-daemon",
+            "state": "S",
+            "threads": 3,
+            "start_ticks": 7465, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/libexec/rtkit-daemon",
+            "argv": [
+              "/usr/libexec/rtkit-daemon"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2472:7465",
+            "pid": 2472, "ppid": 1, "uid": 65534,
+            "name": "smartd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7465, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/smartd -n -q never --capabilities=mail",
+            "argv": [
+              "/usr/bin/smartd",
+              "-n",
+              "-q",
+              "never",
+              "--capabilities=mail"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2476:7466",
+            "pid": 2476, "ppid": 1, "uid": 65534,
+            "name": "switcheroo-cont",
+            "state": "S",
+            "threads": 4,
+            "start_ticks": 7466, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/libexec/switcheroo-control",
+            "argv": [
+              "/usr/libexec/switcheroo-control"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2483:7466",
+            "pid": 2483, "ppid": 1, "uid": 65534,
+            "name": "systemd-homed",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7466, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/systemd/systemd-homed",
+            "argv": [
+              "/usr/lib/systemd/systemd-homed"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2487:7466",
+            "pid": 2487, "ppid": 1, "uid": 65534,
+            "name": "systemd-machine",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7466, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/systemd/systemd-machined",
+            "argv": [
+              "/usr/lib/systemd/systemd-machined"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2494:7466",
+            "pid": 2494, "ppid": 1, "uid": 65534,
+            "name": "udisksd",
+            "state": "S",
+            "threads": 7,
+            "start_ticks": 7466, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/libexec/udisks2/udisksd",
+            "argv": [
+              "/usr/libexec/udisks2/udisksd"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2500:7467",
+            "pid": 2500, "ppid": 1, "uid": 65534,
+            "name": "upowerd",
+            "state": "S",
+            "threads": 4,
+            "start_ticks": 7467, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/libexec/upowerd",
+            "argv": [
+              "/usr/libexec/upowerd"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2526:7468",
+            "pid": 2526, "ppid": 1, "uid": 65534,
+            "name": "accounts-daemon",
+            "state": "S",
+            "threads": 4,
+            "start_ticks": 7468, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/libexec/accounts-daemon",
+            "argv": [
+              "/usr/libexec/accounts-daemon"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2535:7469",
+            "pid": 2535, "ppid": 1, "uid": 65534,
+            "name": "vmware-usbarbit",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7469, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/vmware-usbarbitrator",
+            "argv": [
+              "/usr/bin/vmware-usbarbitrator"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2539:7469",
+            "pid": 2539, "ppid": 1, "uid": 65534,
+            "name": "systemd-logind",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7469, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/systemd/systemd-logind",
+            "argv": [
+              "/usr/lib/systemd/systemd-logind"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2549:7470",
+            "pid": 2549, "ppid": 1, "uid": 65534,
+            "name": "alsactl",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7470, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/alsactl -s -n 19 -c -E ALSA_CONFIG_PATH=/etc/alsa/alsactl.conf --initfile=/lib/alsa/init/00main rdaemon",
+            "argv": [
+              "/usr/sbin/alsactl",
+              "-s",
+              "-n",
+              "19",
+              "-c",
+              "-E",
+              "ALSA_CONFIG_PATH=/etc/alsa/alsactl.conf",
+              "--initfile=/lib/alsa/init/00main",
+              "rdaemon"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2559:7471",
+            "pid": 2559, "ppid": 1, "uid": 65534,
+            "name": "abrtd",
+            "state": "S",
+            "threads": 4,
+            "start_ticks": 7471, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/abrtd -d -s",
+            "argv": [
+              "/usr/sbin/abrtd",
+              "-d",
+              "-s"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2623:7474",
+            "pid": 2623, "ppid": 1, "uid": 65534,
+            "name": "ModemManager",
+            "state": "S",
+            "threads": 4,
+            "start_ticks": 7474, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/ModemManager",
+            "argv": [
+              "/usr/bin/ModemManager"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2651:7481",
+            "pid": 2651, "ppid": 1, "uid": 65534,
+            "name": "abrt-dump-journ",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7481, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/abrt-dump-journal-core -D -T -f -e",
+            "argv": [
+              "/usr/bin/abrt-dump-journal-core",
+              "-D",
+              "-T",
+              "-f",
+              "-e"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2662:7482",
+            "pid": 2662, "ppid": 1, "uid": 65534,
+            "name": "abrt-dump-journ",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7482, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/abrt-dump-journal-oops -fxtD",
+            "argv": [
+              "/usr/bin/abrt-dump-journal-oops",
+              "-fxtD"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2664:7482",
+            "pid": 2664, "ppid": 1, "uid": 65534,
+            "name": "abrt-dump-journ",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7482, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/abrt-dump-journal-xorg -fxtD",
+            "argv": [
+              "/usr/bin/abrt-dump-journal-xorg",
+              "-fxtD"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2666:7483",
+            "pid": 2666, "ppid": 1, "uid": 65534,
+            "name": "NetworkManager",
+            "state": "S",
+            "threads": 4,
+            "start_ticks": 7483, "start_time": "2026-11-23T10:07:34Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/NetworkManager --no-daemon",
+            "argv": [
+              "/usr/bin/NetworkManager",
+              "--no-daemon"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2739:7547",
+            "pid": 2739, "ppid": 1, "uid": 65534,
+            "name": "wpa_supplicant",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7547, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/wpa_supplicant -c /etc/wpa_supplicant/wpa_supplicant.conf -u -s",
+            "argv": [
+              "/usr/sbin/wpa_supplicant",
+              "-c",
+              "/etc/wpa_supplicant/wpa_supplicant.conf",
+              "-u",
+              "-s"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2749:7549",
+            "pid": 2749, "ppid": 1, "uid": 65534,
+            "name": "cupsd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7549, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/cupsd -l",
+            "argv": [
+              "/usr/bin/cupsd",
+              "-l"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2750:7549",
+            "pid": 2750, "ppid": 1, "uid": 65534,
+            "name": "gssproxy",
+            "state": "S",
+            "threads": 6,
+            "start_ticks": 7549, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/gssproxy -i",
+            "argv": [
+              "/usr/bin/gssproxy",
+              "-i"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2751:7549",
+            "pid": 2751, "ppid": 1, "uid": 65534,
+            "name": "ollama",
+            "state": "S",
+            "threads": 15,
+            "start_ticks": 7549, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/local/bin/ollama serve",
+            "argv": [
+              "/usr/local/bin/ollama",
+              "serve"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2753:7549",
+            "pid": 2753, "ppid": 1, "uid": 65534,
+            "name": "rsyslogd",
+            "state": "S",
+            "threads": 3,
+            "start_ticks": 7549, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/rsyslogd -n",
+            "argv": [
+              "/usr/sbin/rsyslogd",
+              "-n"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2758:7549",
+            "pid": 2758, "ppid": 1, "uid": 65534,
+            "name": "tailscaled",
+            "state": "S",
+            "threads": 19,
+            "start_ticks": 7549, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/tailscaled --state=/var/lib/tailscale/tailscaled.state --socket=/run/tailscale/tailscaled.sock --port=41641",
+            "argv": [
+              "/usr/bin/tailscaled",
+              "--state=/var/lib/tailscale/tailscaled.state",
+              "--socket=/run/tailscale/tailscaled.sock",
+              "--port=41641"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2761:7550",
+            "pid": 2761, "ppid": 1, "uid": 65534,
+            "name": "tuned",
+            "state": "S",
+            "threads": 4,
+            "start_ticks": 7550, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/python3 -Es /usr/sbin/tuned -l -P",
+            "argv": [
+              "/usr/bin/python3",
+              "-Es",
+              "/usr/sbin/tuned",
+              "-l",
+              "-P"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2775:7552",
+            "pid": 2775, "ppid": 1, "uid": 65534,
+            "name": "tor",
+            "state": "S",
+            "threads": 17,
+            "start_ticks": 7552, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/tor --runasdaemon 0 --defaults-torrc /usr/share/tor/defaults-torrc -f /etc/tor/torrc",
+            "argv": [
+              "/usr/bin/tor",
+              "--runasdaemon",
+              "0",
+              "--defaults-torrc",
+              "/usr/share/tor/defaults-torrc",
+              "-f",
+              "/etc/tor/torrc"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2818:7554",
+            "pid": 2818, "ppid": 1, "uid": 65534,
+            "name": "atd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7554, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/atd -f",
+            "argv": [
+              "/usr/sbin/atd",
+              "-f"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2820:7555",
+            "pid": 2820, "ppid": 1, "uid": 65534,
+            "name": "crond",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7555, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/crond -n",
+            "argv": [
+              "/usr/sbin/crond",
+              "-n"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2905:7558",
+            "pid": 2905, "ppid": 1, "uid": 65534,
+            "name": "greetd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7558, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "greetd",
+            "argv": [
+              "greetd"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2945:7562",
+            "pid": 2945, "ppid": 1, "uid": 65534,
+            "name": "vmnet-bridge",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7562, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/vmnet-bridge -s 6 -d /var/run/vmnet-bridge-0.pid -n 0",
+            "argv": [
+              "/usr/bin/vmnet-bridge",
+              "-s",
+              "6",
+              "-d",
+              "/var/run/vmnet-bridge-0.pid",
+              "-n",
+              "0"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:2998:7572",
+            "pid": 2998, "ppid": 1, "uid": 65534,
+            "name": "tuned-ppd",
+            "state": "S",
+            "threads": 4,
+            "start_ticks": 7572, "start_time": "2026-11-23T10:07:35Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/python3 -Es /usr/sbin/tuned-ppd -l",
+            "argv": [
+              "/usr/bin/python3",
+              "-Es",
+              "/usr/sbin/tuned-ppd",
+              "-l"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:3105:7614",
+            "pid": 3105, "ppid": 1, "uid": 65534,
+            "name": "vmnet-netifup",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7614, "start_time": "2026-11-23T10:07:36Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/vmnet-netifup -s 6 -d /var/run/vmnet-netifup-vmnet1.pid /dev/vmnet1 vmnet1",
+            "argv": [
+              "/usr/bin/vmnet-netifup",
+              "-s",
+              "6",
+              "-d",
+              "/var/run/vmnet-netifup-vmnet1.pid",
+              "/dev/vmnet1",
+              "vmnet1"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:3111:7615",
+            "pid": 3111, "ppid": 1, "uid": 65534,
+            "name": "vmnet-dhcpd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7615, "start_time": "2026-11-23T10:07:36Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/vmnet-dhcpd -s 6 -cf /etc/vmware/vmnet1/dhcpd/dhcpd.conf -lf /etc/vmware/vmnet1/dhcpd/dhcpd.leases -pf /var/run/vmnet-dhcpd-vmnet1.pid vmnet1",
+            "argv": [
+              "/usr/bin/vmnet-dhcpd",
+              "-s",
+              "6",
+              "-cf",
+              "/etc/vmware/vmnet1/dhcpd/dhcpd.conf",
+              "-lf",
+              "/etc/vmware/vmnet1/dhcpd/dhcpd.leases",
+              "-pf",
+              "/var/run/vmnet-dhcpd-vmnet1.pid",
+              "vmnet1"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:3114:7615",
+            "pid": 3114, "ppid": 1, "uid": 65534,
+            "name": "vmnet-natd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7615, "start_time": "2026-11-23T10:07:36Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/vmnet-natd -s 6 -m /etc/vmware/vmnet8/nat.mac -c /etc/vmware/vmnet8/nat/nat.conf",
+            "argv": [
+              "/usr/bin/vmnet-natd",
+              "-s",
+              "6",
+              "-m",
+              "/etc/vmware/vmnet8/nat.mac",
+              "-c",
+              "/etc/vmware/vmnet8/nat/nat.conf"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:3116:7616",
+            "pid": 3116, "ppid": 1, "uid": 65534,
+            "name": "vmnet-netifup",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7616, "start_time": "2026-11-23T10:07:36Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/vmnet-netifup -s 6 -d /var/run/vmnet-netifup-vmnet8.pid /dev/vmnet8 vmnet8",
+            "argv": [
+              "/usr/bin/vmnet-netifup",
+              "-s",
+              "6",
+              "-d",
+              "/var/run/vmnet-netifup-vmnet8.pid",
+              "/dev/vmnet8",
+              "vmnet8"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:3121:7616",
+            "pid": 3121, "ppid": 1, "uid": 65534,
+            "name": "vmnet-dhcpd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7616, "start_time": "2026-11-23T10:07:36Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/vmnet-dhcpd -s 6 -cf /etc/vmware/vmnet8/dhcpd/dhcpd.conf -lf /etc/vmware/vmnet8/dhcpd/dhcpd.leases -pf /var/run/vmnet-dhcpd-vmnet8.pid vmnet8",
+            "argv": [
+              "/usr/bin/vmnet-dhcpd",
+              "-s",
+              "6",
+              "-cf",
+              "/etc/vmware/vmnet8/dhcpd/dhcpd.conf",
+              "-lf",
+              "/etc/vmware/vmnet8/dhcpd/dhcpd.leases",
+              "-pf",
+              "/var/run/vmnet-dhcpd-vmnet8.pid",
+              "vmnet8"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:3134:7617",
+            "pid": 3134, "ppid": 1, "uid": 65534,
+            "name": "vmware-authdlau",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 7617, "start_time": "2026-11-23T10:07:36Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/vmware-authdlauncher",
+            "argv": [
+              "/usr/sbin/vmware-authdlauncher"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:3138:7618",
+            "pid": 3138, "ppid": 1, "uid": 65534,
+            "name": "awcc",
+            "state": "S",
+            "threads": 3,
+            "start_ticks": 7618, "start_time": "2026-11-23T10:07:36Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/awcc -d -v",
+            "argv": [
+              "/usr/bin/awcc",
+              "-d",
+              "-v"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:3501:12763",
+            "pid": 3501, "ppid": 1, "uid": 1000,
+            "name": "systemd",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 12763, "start_time": "2026-11-23T10:08:27Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/systemd/systemd --user",
+            "argv": [
+              "/usr/lib/systemd/systemd",
+              "--user"
+            ],
+            "fd_count": 88, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:3521:12777",
+            "pid": 3521, "ppid": 1, "uid": 1000,
+            "name": "gnome-keyring-d",
+            "state": "S",
+            "threads": 5,
+            "start_ticks": 12777, "start_time": "2026-11-23T10:08:27Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/gnome-keyring-daemon --daemonize --login",
+            "argv": [
+              "/usr/bin/gnome-keyring-daemon",
+              "--daemonize",
+              "--login"
+            ],
+            "fd_count": 10, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:3632:12962",
+            "pid": 3632, "ppid": 3614, "uid": 1000,
+            "name": "dbus-broker",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 12962, "start_time": "2026-11-23T10:08:29Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "dbus-broker --log 11 --controller 10 --machine-id b88a051cb35d47379b7f699b2eb19648 --max-bytes 100000000000000 --max-fds 25000000000000 --max-matches 5000000000",
+            "argv": [
+              "dbus-broker",
+              "--log",
+              "11",
+              "--controller",
+              "10",
+              "--machine-id",
+              "b88a051cb35d47379b7f699b2eb19648",
+              "--max-bytes",
+              "100000000000000",
+              "--max-fds",
+              "25000000000000",
+              "--max-matches",
+              "5000000000"
+            ],
+            "fd_count": 123, "score": 2, "severity": "low",
+            "issues": [{ "tag": "HIGH_FD", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:4050:13031",
+            "pid": 4050, "ppid": 1, "uid": 65534,
+            "name": "abrt-dbus",
+            "state": "S",
+            "threads": 4,
+            "start_ticks": 13031, "start_time": "2026-11-23T10:08:30Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/sbin/abrt-dbus -t133",
+            "argv": [
+              "/usr/sbin/abrt-dbus",
+              "-t133"
+            ],
+            "fd_count": 0, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:40325:102691",
+            "pid": 40325, "ppid": 1, "uid": 1000,
+            "name": "Xwayland",
+            "state": "S",
+            "threads": 5,
+            "start_ticks": 102691, "start_time": "2026-11-23T10:23:26Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "Xwayland :0 -rootless -core -terminate 10 -listenfd 65 -listenfd 66 -displayfd 194 -wm 189",
+            "argv": [
+              "Xwayland",
+              ":0",
+              "-rootless",
+              "-core",
+              "-terminate",
+              "10",
+              "-listenfd",
+              "65",
+              "-listenfd",
+              "66",
+              "-displayfd",
+              "194",
+              "-wm",
+              "189"
+            ],
+            "fd_count": 18, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:40363:102724",
+            "pid": 40363, "ppid": 1, "uid": 1000,
+            "name": "vmware-tray",
+            "state": "S",
+            "threads": 8,
+            "start_ticks": 102724, "start_time": "2026-11-23T10:23:27Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/lib/vmware/bin/vmware-tray poweredOn",
+            "argv": [
+              "/usr/lib/vmware/bin/vmware-tray",
+              "poweredOn"
+            ],
+            "fd_count": 37, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:45885:114448",
+            "pid": 45885, "ppid": 1, "uid": 1000,
+            "name": "catatonit",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 114448, "start_time": "2026-11-23T10:25:24Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "catatonit -P",
+            "argv": [
+              "catatonit",
+              "-P"
+            ],
+            "fd_count": 4, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:45940:114467",
+            "pid": 45940, "ppid": 1, "uid": 1000,
+            "name": "conmon",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 114467, "start_time": "2026-11-23T10:25:24Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/conmon --api-version 1 -c eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7 -u eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7 -r /usr/bin/crun -b /home/indra/.local/share/containers/storage/overlay-containers/eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7/userdata -p /run/user/1000/containers/overlay-containers/eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7/userdata/pidfile -n arch --exit-dir /run/user/1000/libpod/tmp/exits --persist-dir /run/user/1000/libpod/tmp/persist/eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7 --full-attach -s -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7/userdata/oci-log --conmon-pidfile",
+            "argv": [
+              "/usr/bin/conmon",
+              "--api-version",
+              "1",
+              "-c",
+              "eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7",
+              "-u",
+              "eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7",
+              "-r",
+              "/usr/bin/crun",
+              "-b",
+              "/home/indra/.local/share/containers/storage/overlay-containers/eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7/userdata",
+              "-p",
+              "/run/user/1000/containers/overlay-containers/eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7/userdata/pidfile",
+              "-n",
+              "arch",
+              "--exit-dir",
+              "/run/user/1000/libpod/tmp/exits",
+              "--persist-dir",
+              "/run/user/1000/libpod/tmp/persist/eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7",
+              "--full-attach",
+              "-s",
+              "-l",
+              "journald",
+              "--log-level",
+              "warning",
+              "--syslog",
+              "--runtime-arg",
+              "--log-format=json",
+              "--runtime-arg",
+              "--log",
+              "--runtime-arg=/run/user/1000/containers/overlay-containers/eb4beffe8fde1e3742f1bb0ef192995d233b00521fbbefb0afa87ff5c0f77cf7/userdata/oci-log",
+              "--conmon-pidfile"
+            ],
+            "fd_count": 16, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:88698:211970",
+            "pid": 88698, "ppid": 1, "uid": 1000,
+            "name": "conmon",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 211970, "start_time": "2026-11-23T10:41:39Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/conmon --api-version 1 -c 0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68 -u 0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68 -r /usr/bin/crun -b /home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata -p /run/user/1000/containers/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/pidfile -n dev --exit-dir /run/user/1000/libpod/tmp/exits --persist-dir /run/user/1000/libpod/tmp/persist/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68 --full-attach -s -l journald --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/run/user/1000/containers/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/oci-log --conmon-pidfile",
+            "argv": [
+              "/usr/bin/conmon",
+              "--api-version",
+              "1",
+              "-c",
+              "0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68",
+              "-u",
+              "0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68",
+              "-r",
+              "/usr/bin/crun",
+              "-b",
+              "/home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata",
+              "-p",
+              "/run/user/1000/containers/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/pidfile",
+              "-n",
+              "dev",
+              "--exit-dir",
+              "/run/user/1000/libpod/tmp/exits",
+              "--persist-dir",
+              "/run/user/1000/libpod/tmp/persist/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68",
+              "--full-attach",
+              "-s",
+              "-l",
+              "journald",
+              "--log-level",
+              "warning",
+              "--syslog",
+              "--runtime-arg",
+              "--log-format=json",
+              "--runtime-arg",
+              "--log",
+              "--runtime-arg=/run/user/1000/containers/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/oci-log",
+              "--conmon-pidfile"
+            ],
+            "fd_count": 16, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:96282:223807",
+            "pid": 96282, "ppid": 1, "uid": 1000,
+            "name": "bwrap",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 223807, "start_time": "2026-11-23T10:43:38Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/bwrap --args 80 -- /usr/bin/xdg-dbus-proxy --args=81",
+            "argv": [
+              "/usr/bin/bwrap",
+              "--args",
+              "80",
+              "--",
+              "/usr/bin/xdg-dbus-proxy",
+              "--args=81"
+            ],
+            "fd_count": 4, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:96287:223811",
+            "pid": 96287, "ppid": 96286, "uid": 1000,
+            "name": "zen",
+            "state": "S",
+            "threads": 109,
+            "start_ticks": 223811, "start_time": "2026-11-23T10:43:38Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/app/zen/zen --name app.zen_browser.zen",
+            "argv": [
+              "/app/zen/zen",
+              "--name",
+              "app.zen_browser.zen"
+            ],
+            "fd_count": 298, "score": 2, "severity": "low",
+            "issues": [{ "tag": "HIGH_FD", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:294890:685909",
+            "pid": 294890, "ppid": 1, "uid": 1000,
+            "name": "podman",
+            "state": "S",
+            "threads": 16,
+            "start_ticks": 685909, "start_time": "2026-11-23T12:00:39Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "podman exec --interactive --detach-keys= --user=indra --workdir=/run/host/home/indra --env=PWD=/run/host/home/indra --env=CONTAINER_ID=dev --env=DISTROBOX_ENTER_PATH=/usr/bin/distrobox-enter --env=HISTCONTROL=ignoredups --env=HISTSIZE=1000 --env=I3SOCK=/run/user/1000/sway-ipc.1000.3525.sock --env=XCURSOR_SIZE=24 --env=EDITOR=/usr/bin/nano --env=LOGNAME=indra --env=XDG_SESSION_TYPE=wayland --env=DESKTOP_STARTUP_ID=7f8d71db6887c1bd853229d71666cc32 --env=LANG=en_US.UTF-8 --env=LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=01;37;41:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.7z=01;31:*.ace=01;31:*.alz=01;31:*.apk=01;31:*.arc=01;31:*.arj=01;31:*.bz=01;31:*.bz2=01;31:*.cab=01;31:*.cpio=01;31:*.crate=01;31:*.deb=01;31:*.drpm=01;31:*.dwm=01;31:*.dz=01;31:*.ear=01;31:*.egg=01;31:*.esd=01;31:*.gz=01;31:*.jar=01;31:*.lha=01;31:*.lrz=01;31:*.lz=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.lzo=01;31:*.pyz=0 --env=SWAYSOCK=/run/user/1000/sway-ipc.1000.3525.sock --env=WAYLAND_DISPLAY=wayland-1 --env=XDG_ACTIVATION_TOKEN=7f8d71db6887c1bd853229d71666cc32 --env=TERM=linux --env=LESSOPEN=||/usr/bin/lesspipe.sh %s --env=USER=indra --env=DISPLAY=:0 --env=SHLVL=1 --env=XDG_SESSION_ID=2 --env=XDG_RUNTIME_DIR=/run/user/1000 --env=DEBUGINFOD_URLS=ima:enforcing https://debuginfod.fedoraproject.org/ ima:ignore  --env=DEBUGINFOD_IMA_CERT_PATH=/etc/keys/ima: --env=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus",
+            "argv": [
+              "podman",
+              "exec",
+              "--interactive",
+              "--detach-keys=",
+              "--user=indra",
+              "--workdir=/run/host/home/indra",
+              "--env=PWD=/run/host/home/indra",
+              "--env=CONTAINER_ID=dev",
+              "--env=DISTROBOX_ENTER_PATH=/usr/bin/distrobox-enter",
+              "--env=HISTCONTROL=ignoredups",
+              "--env=HISTSIZE=1000",
+              "--env=I3SOCK=/run/user/1000/sway-ipc.1000.3525.sock",
+              "--env=XCURSOR_SIZE=24",
+              "--env=EDITOR=/usr/bin/nano",
+              "--env=LOGNAME=indra",
+              "--env=XDG_SESSION_TYPE=wayland",
+              "--env=DESKTOP_STARTUP_ID=7f8d71db6887c1bd853229d71666cc32",
+              "--env=LANG=en_US.UTF-8",
+              "--env=LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=01;37;41:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.7z=01;31:*.ace=01;31:*.alz=01;31:*.apk=01;31:*.arc=01;31:*.arj=01;31:*.bz=01;31:*.bz2=01;31:*.cab=01;31:*.cpio=01;31:*.crate=01;31:*.deb=01;31:*.drpm=01;31:*.dwm=01;31:*.dz=01;31:*.ear=01;31:*.egg=01;31:*.esd=01;31:*.gz=01;31:*.jar=01;31:*.lha=01;31:*.lrz=01;31:*.lz=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.lzo=01;31:*.pyz=0",
+              "--env=SWAYSOCK=/run/user/1000/sway-ipc.1000.3525.sock",
+              "--env=WAYLAND_DISPLAY=wayland-1",
+              "--env=XDG_ACTIVATION_TOKEN=7f8d71db6887c1bd853229d71666cc32",
+              "--env=TERM=linux",
+              "--env=LESSOPEN=||/usr/bin/lesspipe.sh %s",
+              "--env=USER=indra",
+              "--env=DISPLAY=:0",
+              "--env=SHLVL=1",
+              "--env=XDG_SESSION_ID=2",
+              "--env=XDG_RUNTIME_DIR=/run/user/1000",
+              "--env=DEBUGINFOD_URLS=ima:enforcing https://debuginfod.fedoraproject.org/ ima:ignore ",
+              "--env=DEBUGINFOD_IMA_CERT_PATH=/etc/keys/ima:",
+              "--env=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus"
+            ],
+            "fd_count": 12, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:294986:685928",
+            "pid": 294986, "ppid": 1, "uid": 1000,
+            "name": "conmon",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 685928, "start_time": "2026-11-23T12:00:39Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/conmon --api-version 1 -c 0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68 -u 82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898 -r /usr/bin/crun -b /home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898 -p /home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898/exec_pid -n dev --exit-dir /home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898/exit --persist-dir /home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898/persist/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68 --full-attach -s -l none --log-level warning --syslog --runtime-arg --log-format=json --runtime-arg --log --runtime-arg=/home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898/oci-log -i",
+            "argv": [
+              "/usr/bin/conmon",
+              "--api-version",
+              "1",
+              "-c",
+              "0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68",
+              "-u",
+              "82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898",
+              "-r",
+              "/usr/bin/crun",
+              "-b",
+              "/home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898",
+              "-p",
+              "/home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898/exec_pid",
+              "-n",
+              "dev",
+              "--exit-dir",
+              "/home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898/exit",
+              "--persist-dir",
+              "/home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898/persist/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68",
+              "--full-attach",
+              "-s",
+              "-l",
+              "none",
+              "--log-level",
+              "warning",
+              "--syslog",
+              "--runtime-arg",
+              "--log-format=json",
+              "--runtime-arg",
+              "--log",
+              "--runtime-arg=/home/indra/.local/share/containers/storage/overlay-containers/0254595f1f87b101e925409171bfa0a5167588a2cdb5fd024c45c8565983de68/userdata/82502cadc4847059aa3648583f708fdc8d1c1803d911059f11d0538b34c11898/oci-log",
+              "-i"
+            ],
+            "fd_count": 19, "score": 2, "severity": "low",
+            "issues": [{ "tag": "ORPHAN_ROOT", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:294989:685929",
+            "pid": 294989, "ppid": 294986, "uid": 1000,
+            "name": "code",
+            "state": "S",
+            "threads": 40,
+            "start_ticks": 685929, "start_time": "2026-11-23T12:00:39Z",
+            "binpath": "/usr/share/code/code",
+            "cwd": "/run/host/home/indra",
+            "cmdline": "/usr/share/code/code",
+            "argv": [
+              "/usr/share/code/code"
+            ],
+            "fd_count": 170, "score": 2, "severity": "low",
+            "issues": [{ "tag": "HIGH_FD", "weight": 2 }],
+            "links": {
+              "network": [],
+              "files": [
+                "/usr/share/code/code"
+              ],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:45942:114468",
+            "pid": 45942, "ppid": 45940, "uid": 0,
+            "name": "entrypoint",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 114468, "start_time": "2026-11-23T10:25:24Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/bin/sh /usr/bin/entrypoint --verbose --name indra --user 1000 --group 1000 --home /home/indra/Arch --init 0 --nvidia 0 --pre-init-hooks --additional-packages --",
+            "argv": [
+              "/bin/sh",
+              "/usr/bin/entrypoint",
+              "--verbose",
+              "--name",
+              "indra",
+              "--user",
+              "1000",
+              "--group",
+              "1000",
+              "--home",
+              "/home/indra/Arch",
+              "--init",
+              "0",
+              "--nvidia",
+              "0",
+              "--pre-init-hooks",
+              "--additional-packages",
+              "--"
+            ],
+            "fd_count": 0, "score": 1, "severity": "low",
+            "issues": [{ "tag": "UID_ROOT", "weight": 1 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:46133:114483",
+            "pid": 46133, "ppid": 45940, "uid": 0,
+            "name": "dbus-daemon",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 114483, "start_time": "2026-11-23T10:25:24Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/usr/bin/dbus-daemon --syslog --fork --print-pid 4 --print-address 6 --session",
+            "argv": [
+              "/usr/bin/dbus-daemon",
+              "--syslog",
+              "--fork",
+              "--print-pid",
+              "4",
+              "--print-address",
+              "6",
+              "--session"
+            ],
+            "fd_count": 0, "score": 1, "severity": "low",
+            "issues": [{ "tag": "UID_ROOT", "weight": 1 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:88700:211971",
+            "pid": 88700, "ppid": 88698, "uid": 0,
+            "name": "entrypoint",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 211971, "start_time": "2026-11-23T10:41:39Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "/bin/sh /usr/bin/entrypoint --verbose --name indra --user 1000 --group 1000 --home /home/indra/Projects --init 0 --nvidia 0 --pre-init-hooks --additional-packages --",
+            "argv": [
+              "/bin/sh",
+              "/usr/bin/entrypoint",
+              "--verbose",
+              "--name",
+              "indra",
+              "--user",
+              "1000",
+              "--group",
+              "1000",
+              "--home",
+              "/home/indra/Projects",
+              "--init",
+              "0",
+              "--nvidia",
+              "0",
+              "--pre-init-hooks",
+              "--additional-packages",
+              "--"
+            ],
+            "fd_count": 0, "score": 1, "severity": "low",
+            "issues": [{ "tag": "UID_ROOT", "weight": 1 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:312535:723765",
+            "pid": 312535, "ppid": 88700, "uid": 0,
+            "name": "sleep",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 723765, "start_time": "2026-11-23T12:06:57Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "sleep 15",
+            "argv": [
+              "sleep",
+              "15"
+            ],
+            "fd_count": 0, "score": 1, "severity": "low",
+            "issues": [{ "tag": "UID_ROOT", "weight": 1 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          },
+          {
+            "id": "proc:312809:724314",
+            "pid": 312809, "ppid": 45942, "uid": 0,
+            "name": "sleep",
+            "state": "S",
+            "threads": 1,
+            "start_ticks": 724314, "start_time": "2026-11-23T12:07:03Z",
+            "binpath": "[unreadable]",
+            "cwd": "[unreadable]",
+            "cmdline": "sleep 15",
+            "argv": [
+              "sleep",
+              "15"
+            ],
+            "fd_count": 0, "score": 1, "severity": "low",
+            "issues": [{ "tag": "UID_ROOT", "weight": 1 }],
+            "links": {
+              "network": [],
+              "files": [],
+              "persistence": []
+            }
+          }
+        ]
+      }
+    }
+  }
+}
