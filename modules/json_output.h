@@ -9,6 +9,11 @@
  * other top-level members of an existing output.json.
  */
 
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 struct json_member {
     char *name;
     const char *raw;

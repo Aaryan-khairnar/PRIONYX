@@ -23,7 +23,7 @@
  */
 #define _POSIX_C_SOURCE 200809L
 #define _DEFAULT_SOURCE
- 
+
 #include <ctype.h>
 #include <dirent.h>
 #include <errno.h>
@@ -37,14 +37,14 @@
 #include <sys/types.h>
 #include <time.h>
 #include <unistd.h>
- 
+
 #include "cron_scan.h"
 #include "json_output.h"
- 
+
 #ifndef OUTPUT_PATH
-#define OUTPUT_PATH "../output.json"
+#define OUTPUT_PATH "output.json"
 #endif
- 
+
 #define MAX_ERRORS 16
 #define MAX_ENTRIES 4096
 #define MAX_HOMES 128
@@ -57,7 +57,7 @@
 #define ERROR_TARGET_SIZE 256
 #define ERROR_MSG_SIZE 256
 #define SCRIPT_MAX_BYTES 32768
- 
+
 /* ------------------------------------------------------------- issues */
 enum issue_id {
     ISS_REBOOT,
@@ -82,7 +82,7 @@ enum issue_id {
     ISS_USER_UNIT,
     ISS_COUNT
 };
- 
+
 static const struct {
     const char *tag;
     int weight;
@@ -108,7 +108,7 @@ static const struct {
     [ISS_FILE_NONROOT]   = { "FILE_NONROOT",       3 },  /* system schedule file not owned by root */
     [ISS_USER_UNIT]      = { "USER_TIMER",         2 },  /* user-scope systemd timer */
 };
- 
+
 /* wrappers / interpreters skipped when looking for the real payload path */
 static const char *const WRAPPERS[] = {
     "sh", "bash", "dash", "zsh", "ksh", "env", "nice", "ionice", "flock",
@@ -116,7 +116,7 @@ static const char *const WRAPPERS[] = {
     "perl", "ruby", "php", "node", "test", "[", "cd", "exec", "time",
     "chronic", "cronic", "run-parts", "command", NULL
 };
- 
+
 /* -------------------------------------------------------------- types */
 struct module_error {
     char code[ERROR_CODE_SIZE];
@@ -124,12 +124,12 @@ struct module_error {
     char message[ERROR_MSG_SIZE];
     unsigned int count;
 };
- 
+
 struct error_list {
     struct module_error items[MAX_ERRORS];
     size_t count;
 };
- 
+
 struct cron_entry {
     char id[ID_SIZE];
     char kind[20];
@@ -149,7 +149,7 @@ struct cron_entry {
     int score;
     unsigned int issues;
 };
- 
+
 struct cron_scan {
     struct cron_entry **items;
     size_t count;
@@ -159,23 +159,23 @@ struct cron_scan {
     char started_at[32];
     struct error_list errors;
 };
- 
+
 /* ------------------------------------------------------------ helpers */
 static void copy_field(char *dst, size_t dst_size, const char *src,
                        const char *fallback)
 {
     size_t len;
- 
+
     if (src == NULL || src[0] == '\0')
         src = (fallback != NULL) ? fallback : "unknown";
- 
+
     len = strlen(src);
     if (len >= dst_size)
         len = dst_size - 1;
     memcpy(dst, src, len);
     dst[len] = '\0';
 }
- 
+
 static const char *error_code(int err)
 {
     switch (err) {
@@ -190,12 +190,12 @@ static const char *error_code(int err)
     default:     return "EIO";
     }
 }
- 
+
 static void add_error(struct error_list *list, int err, const char *target)
 {
     size_t i;
     struct module_error *entry;
- 
+
     for (i = 0; i < list->count; ++i) {
         if (strcmp(list->items[i].code, error_code(err)) == 0 &&
             strcmp(list->items[i].target, target) == 0) {
@@ -204,10 +204,10 @@ static void add_error(struct error_list *list, int err, const char *target)
             return;
         }
     }
- 
+
     if (list->count >= MAX_ERRORS)
         return;
- 
+
     entry = &list->items[list->count];
     copy_field(entry->code, sizeof(entry->code), error_code(err), "EIO");
     copy_field(entry->target, sizeof(entry->target), target, "unknown");
@@ -215,12 +215,12 @@ static void add_error(struct error_list *list, int err, const char *target)
     entry->count = 1;
     ++list->count;
 }
- 
+
 static void format_utc_now(char *buf, size_t size)
 {
     time_t now = time(NULL);
     struct tm utc;
- 
+
     if (now == (time_t)-1 || gmtime_r(&now, &utc) == NULL) {
         copy_field(buf, size, NULL, "unknown");
         return;
@@ -228,29 +228,29 @@ static void format_utc_now(char *buf, size_t size)
     if (strftime(buf, size, "%Y-%m-%dT%H:%M:%SZ", &utc) == 0)
         copy_field(buf, size, NULL, "unknown");
 }
- 
+
 static const char *skip_ws(const char *s)
 {
     while (*s == ' ' || *s == '\t')
         ++s;
     return s;
 }
- 
+
 static void trim_line(char *s)
 {
     size_t n = strlen(s);
- 
+
     while (n > 0 && (s[n - 1] == '\n' || s[n - 1] == '\r' ||
                      s[n - 1] == ' ' || s[n - 1] == '\t'))
         s[--n] = '\0';
 }
- 
+
 static void join_path(char *dst, size_t dst_size, const char *dir,
                       const char *name)
 {
     size_t dir_len = strlen(dir);
     size_t name_len = strlen(name);
- 
+
     if (dir_len > dst_size - 2)
         dir_len = dst_size - 2;
     memcpy(dst, dir, dir_len);
@@ -260,39 +260,39 @@ static void join_path(char *dst, size_t dst_size, const char *dir,
     memcpy(dst + dir_len, name, name_len);
     dst[dir_len + name_len] = '\0';
 }
- 
+
 static int path_under(const char *path, const char *prefix)
 {
     size_t n = strlen(prefix);
- 
+
     return strncmp(path, prefix, n) == 0 &&
            (path[n] == '/' || path[n] == '\0');
 }
- 
+
 static int in_temp_dir(const char *path)
 {
     return path_under(path, "/tmp") || path_under(path, "/var/tmp") ||
            path_under(path, "/dev/shm");
 }
- 
+
 static int in_list(const char *const *list, const char *s)
 {
     size_t i;
- 
+
     for (i = 0; list[i] != NULL; ++i) {
         if (strcmp(list[i], s) == 0)
             return 1;
     }
     return 0;
 }
- 
+
 static const char *base_name(const char *path)
 {
     const char *slash = strrchr(path, '/');
- 
+
     return slash != NULL ? slash + 1 : path;
 }
- 
+
 static void raise_issue(struct cron_entry *e, enum issue_id id)
 {
     if (e->issues & (1u << id))
@@ -300,7 +300,7 @@ static void raise_issue(struct cron_entry *e, enum issue_id id)
     e->issues |= 1u << id;
     e->score += ISSUES[id].weight;
 }
- 
+
 static const char *severity(int score)
 {
     if (score >= 6)
@@ -309,12 +309,12 @@ static const char *severity(int score)
         return "medium";
     return "low";
 }
- 
+
 static char *next_token(char **pp)
 {
     char *p = *pp;
     char *start;
- 
+
     while (*p == ' ' || *p == '\t')
         ++p;
     if (*p == '\0') {
@@ -329,7 +329,7 @@ static char *next_token(char **pp)
     *pp = p;
     return start;
 }
- 
+
 static int is_env_assignment(const char *s)
 {
     if (!(isalpha((unsigned char)*s) || *s == '_'))
@@ -340,38 +340,38 @@ static int is_env_assignment(const char *s)
         ++s;
     return *s == '=';
 }
- 
+
 /* whole-word match so "nc" does not hit "sync" or "--nc-foo" */
 static int has_word(const char *text, const char *word)
 {
     size_t n = strlen(word);
     const char *p = text;
- 
+
     while ((p = strstr(p, word)) != NULL) {
         int before = (p == text) ||
                      !(isalnum((unsigned char)p[-1]) || p[-1] == '_' ||
                        p[-1] == '-' || p[-1] == '.');
         int after = !(isalnum((unsigned char)p[n]) || p[n] == '_' ||
                       p[n] == '-' || p[n] == '.');
- 
+
         if (before && after)
             return 1;
         p += n;
     }
     return 0;
 }
- 
+
 static int has_any(const char *text, const char *const *needles)
 {
     size_t i;
- 
+
     for (i = 0; needles[i] != NULL; ++i) {
         if (strstr(text, needles[i]) != NULL)
             return 1;
     }
     return 0;
 }
- 
+
 /* ------------------------------------------------ command heuristics */
 static void analyze_text(struct cron_entry *e, const char *t)
 {
@@ -392,7 +392,7 @@ static void analyze_text(struct cron_entry *e, const char *t)
     };
     static const char *const acct_cmds[] = { "useradd ", "adduser ", "chpasswd", NULL };
     static const char *const acct_files[] = { "/etc/passwd", "/etc/shadow", "/etc/sudoers", NULL };
- 
+
     if (has_any(t, tmp_dirs))
         raise_issue(e, ISS_TMP_REF);
     if (has_any(t, fetchers)) {
@@ -416,7 +416,7 @@ static void analyze_text(struct cron_entry *e, const char *t)
     if (strstr(t, "authorized_keys") != NULL)
         raise_issue(e, ISS_SSH_KEY_TAMPER);
 }
- 
+
 /* Scan a script's non-comment lines with the same heuristics. */
 static void analyze_script(struct cron_entry *e, const char *path)
 {
@@ -424,12 +424,12 @@ static void analyze_script(struct cron_entry *e, const char *path)
     char line[2048];
     size_t total = 0;
     int first = 1;
- 
+
     if (f == NULL)
         return;
     while (fgets(line, sizeof(line), f) != NULL && total < SCRIPT_MAX_BYTES) {
         const char *p = skip_ws(line);
- 
+
         total += strlen(line);
         if (first) {
             first = 0;
@@ -444,20 +444,20 @@ static void analyze_script(struct cron_entry *e, const char *path)
     }
     fclose(f);
 }
- 
+
 /* First absolute path in the command that is not a shell/interpreter. */
 static void find_target(const char *command, char *out, size_t size)
 {
     char buf[CMD_SIZE];
     char *p = buf;
     char *tok;
- 
+
     out[0] = '\0';
     copy_field(buf, sizeof(buf), command, "");
- 
+
     while ((tok = next_token(&p)) != NULL) {
         size_t n;
- 
+
         while (*tok == '(' || *tok == '{' || *tok == '"' || *tok == '\'')
             ++tok;
         if (*tok == '\0' || *tok == '|' || *tok == '&' || *tok == ';' || *tok == '-')
@@ -478,46 +478,46 @@ static void find_target(const char *command, char *out, size_t size)
         return;              /* bare command name or relative path: cannot resolve safely */
     }
 }
- 
+
 static int has_guard(const char *command)
 {
     return strstr(command, "test -") != NULL || strstr(command, "[ -") != NULL;
 }
- 
+
 static void analyze_target(struct cron_entry *e)
 {
     struct stat st;
- 
+
     find_target(e->command, e->target, sizeof(e->target));
     if (e->target[0] == '\0')
         return;
- 
+
     if (in_temp_dir(e->target))
         raise_issue(e, ISS_TMP_EXEC);
     if (base_name(e->target)[0] == '.')
         raise_issue(e, ISS_HIDDEN_TARGET);
     if (strpbrk(e->target, "*?[$`%{") != NULL)
         return;
- 
+
     if (stat(e->target, &st) != 0) {
         if (errno == ENOENT && !has_guard(e->command))
             raise_issue(e, ISS_TARGET_MISSING);
         return;
     }
- 
+
     e->target_exists = 1;
     e->target_mode = st.st_mode & 07777;
     e->target_uid = (int)st.st_uid;
     if (!S_ISREG(st.st_mode))
         return;
- 
+
     if (st.st_mode & S_IWOTH)
         raise_issue(e, ISS_TARGET_WRITABLE);
     if (strcmp(e->user, "root") == 0 && st.st_uid != 0)
         raise_issue(e, ISS_TARGET_NONROOT);
     analyze_script(e, e->target);
 }
- 
+
 /* ------------------------------------------------------- entry store */
 static struct cron_entry *add_entry(struct cron_scan *scan, const char *kind,
                                     const char *source, int line,
@@ -527,7 +527,7 @@ static struct cron_entry *add_entry(struct cron_scan *scan, const char *kind,
 {
     struct cron_entry *e;
     struct stat st;
- 
+
     if (scan->count >= MAX_ENTRIES) {
         add_error(&scan->errors, ERANGE, "entries");
         return NULL;
@@ -535,7 +535,7 @@ static struct cron_entry *add_entry(struct cron_scan *scan, const char *kind,
     if (scan->count == scan->cap) {
         size_t newcap = scan->cap ? scan->cap * 2 : 64;
         struct cron_entry **tmp = realloc(scan->items, newcap * sizeof(*tmp));
- 
+
         if (tmp == NULL) {
             add_error(&scan->errors, ENOMEM, "entries");
             return NULL;
@@ -548,7 +548,7 @@ static struct cron_entry *add_entry(struct cron_scan *scan, const char *kind,
         add_error(&scan->errors, ENOMEM, "entries");
         return NULL;
     }
- 
+
     copy_field(e->kind, sizeof(e->kind), kind, NULL);
     copy_field(e->source, sizeof(e->source), source, NULL);
     e->line = line;
@@ -557,14 +557,14 @@ static struct cron_entry *add_entry(struct cron_scan *scan, const char *kind,
     copy_field(e->command, sizeof(e->command), command, "");
     if (unit != NULL)
         copy_field(e->unit, sizeof(e->unit), unit, "");
- 
+
     if (strcmp(kind, "systemd_timer") == 0)
         snprintf(e->id, sizeof(e->id), "timer:%s", source);
     else if (line > 0)
         snprintf(e->id, sizeof(e->id), "cron:%s:%d", source, line);
     else
         snprintf(e->id, sizeof(e->id), "cron:%s", source);
- 
+
     if (stat(source, &st) == 0) {
         e->has_src = 1;
         e->src_mode = st.st_mode & 07777;
@@ -574,19 +574,19 @@ static struct cron_entry *add_entry(struct cron_scan *scan, const char *kind,
         if (check_owner && st.st_uid != 0)
             raise_issue(e, ISS_FILE_NONROOT);
     }
- 
+
     if (strncmp(e->schedule, "@reboot", 7) == 0)
         raise_issue(e, ISS_REBOOT);
     if (strcmp(e->schedule, "* * * * *") == 0 || strcmp(e->schedule, "*/1 * * * *") == 0)
         raise_issue(e, ISS_FREQUENT);
- 
+
     analyze_text(e, e->command);
     analyze_target(e);
- 
+
     scan->items[scan->count++] = e;
     return e;
 }
- 
+
 /* ------------------------------------------------------ cron parsers */
 static void parse_crontab(struct cron_scan *scan, const char *path,
                           const char *kind, int has_user,
@@ -595,33 +595,33 @@ static void parse_crontab(struct cron_scan *scan, const char *path,
     FILE *f = fopen(path, "r");
     char line[4096];
     int lineno = 0;
- 
+
     if (f == NULL) {
         if (errno != ENOENT && errno != ENOTDIR)
             add_error(&scan->errors, errno, path);
         return;
     }
     ++scan->files_read;
- 
+
     while (fgets(line, sizeof(line), f) != NULL) {
         char *p = line;
         char sched[SCHED_SIZE];
         char user[USER_SIZE];
         char *tok;
- 
+
         ++lineno;
         trim_line(line);
         p = (char *)skip_ws(p);
         if (*p == '\0' || *p == '#' || is_env_assignment(p))
             continue;
- 
+
         if (*p == '@') {
             tok = next_token(&p);
             copy_field(sched, sizeof(sched), tok, NULL);
         } else {
             char *fld[5];
             int i;
- 
+
             for (i = 0; i < 5; ++i) {
                 fld[i] = next_token(&p);
                 if (fld[i] == NULL)
@@ -632,7 +632,7 @@ static void parse_crontab(struct cron_scan *scan, const char *path,
             snprintf(sched, sizeof(sched), "%s %s %s %s %s",
                      fld[0], fld[1], fld[2], fld[3], fld[4]);
         }
- 
+
         if (has_user) {
             tok = next_token(&p);
             if (tok == NULL)
@@ -641,7 +641,7 @@ static void parse_crontab(struct cron_scan *scan, const char *path,
         } else {
             copy_field(user, sizeof(user), default_user, "unknown");
         }
- 
+
         p = (char *)skip_ws(p);
         if (*p == '\0')
             continue;
@@ -649,28 +649,28 @@ static void parse_crontab(struct cron_scan *scan, const char *path,
     }
     fclose(f);
 }
- 
+
 /* /etc/anacrontab: period delay job-id command */
 static void parse_anacrontab(struct cron_scan *scan, const char *path)
 {
     FILE *f = fopen(path, "r");
     char line[4096];
     int lineno = 0;
- 
+
     if (f == NULL) {
         if (errno != ENOENT)
             add_error(&scan->errors, errno, path);
         return;
     }
     ++scan->files_read;
- 
+
     while (fgets(line, sizeof(line), f) != NULL) {
         char *p = line;
         char *period;
         char *delay;
         char *job;
         char sched[SCHED_SIZE];
- 
+
         ++lineno;
         trim_line(line);
         p = (char *)skip_ws(p);
@@ -687,14 +687,14 @@ static void parse_anacrontab(struct cron_scan *scan, const char *path)
     }
     fclose(f);
 }
- 
+
 /* run-parts directories: every executable file is an entry; content is scanned */
 static void scan_periodic_dir(struct cron_scan *scan, const char *dir,
                               const char *period)
 {
     DIR *d = opendir(dir);
     struct dirent *de;
- 
+
     if (d == NULL) {
         if (errno != ENOENT && errno != ENOTDIR)
             add_error(&scan->errors, errno, dir);
@@ -705,7 +705,7 @@ static void scan_periodic_dir(struct cron_scan *scan, const char *dir,
         char sched[SCHED_SIZE];
         struct stat st;
         struct cron_entry *e;
- 
+
         if (de->d_name[0] == '.')
             continue;
         join_path(path, sizeof(path), dir, de->d_name);
@@ -720,13 +720,13 @@ static void scan_periodic_dir(struct cron_scan *scan, const char *dir,
     }
     closedir(d);
 }
- 
+
 /* per-user crontabs: file name is the user name */
 static void scan_user_crontabs(struct cron_scan *scan, const char *dir)
 {
     DIR *d = opendir(dir);
     struct dirent *de;
- 
+
     if (d == NULL) {
         if (errno != ENOENT && errno != ENOTDIR)
             add_error(&scan->errors, errno, dir);
@@ -735,7 +735,7 @@ static void scan_user_crontabs(struct cron_scan *scan, const char *dir)
     while ((de = readdir(d)) != NULL) {
         char path[PATH_SIZE];
         struct stat st;
- 
+
         if (de->d_name[0] == '.')
             continue;
         join_path(path, sizeof(path), dir, de->d_name);
@@ -745,13 +745,13 @@ static void scan_user_crontabs(struct cron_scan *scan, const char *dir)
     }
     closedir(d);
 }
- 
+
 /* at jobs: keep the payload lines, drop the environment preamble */
 static void scan_at_dir(struct cron_scan *scan, const char *dir)
 {
     DIR *d = opendir(dir);
     struct dirent *de;
- 
+
     if (d == NULL) {
         if (errno != ENOENT && errno != ENOTDIR)
             add_error(&scan->errors, errno, dir);
@@ -767,7 +767,7 @@ static void scan_at_dir(struct cron_scan *scan, const char *dir)
         const char *user;
         size_t used = 0;
         FILE *f;
- 
+
         if (de->d_name[0] == '.' || strcmp(de->d_name, "spool") == 0)
             continue;
         join_path(path, sizeof(path), dir, de->d_name);
@@ -779,12 +779,12 @@ static void scan_at_dir(struct cron_scan *scan, const char *dir)
             continue;
         }
         ++scan->files_read;
- 
+
         cmd[0] = '\0';
         while (fgets(line, sizeof(line), f) != NULL) {
             const char *p = skip_ws(line);
             size_t len;
- 
+
             if (*p == '#' || *p == '\n' || *p == '\0' ||
                 strncmp(p, "export ", 7) == 0 || strncmp(p, "declare ", 8) == 0 ||
                 strncmp(p, "umask ", 6) == 0 || strncmp(p, "cd ", 3) == 0 ||
@@ -804,16 +804,16 @@ static void scan_at_dir(struct cron_scan *scan, const char *dir)
             used += len;
         }
         fclose(f);
- 
+
         pw = getpwuid(st.st_uid);
         user = (pw != NULL) ? pw->pw_name : "unknown";
- 
+
         /* filename: queue letter + 5 hex job id + 8 hex run time (minutes since epoch) */
         if (strlen(de->d_name) >= 14) {
             time_t when = (time_t)(strtoul(de->d_name + 6, NULL, 16) * 60UL);
             struct tm utc;
             char ts[32];
- 
+
             if (gmtime_r(&when, &utc) != NULL &&
                 strftime(ts, sizeof(ts), "%Y-%m-%dT%H:%MZ", &utc) > 0)
                 snprintf(sched, sizeof(sched), "at %s", ts);
@@ -826,23 +826,23 @@ static void scan_at_dir(struct cron_scan *scan, const char *dir)
     }
     closedir(d);
 }
- 
+
 /* ---------------------------------------------------- systemd timers */
 static int ini_value(const char *path, const char *key, char *out, size_t size)
 {
     FILE *f = fopen(path, "r");
     char line[1024];
     size_t klen = strlen(key);
- 
+
     out[0] = '\0';
     if (f == NULL)
         return 0;
     while (fgets(line, sizeof(line), f) != NULL) {
         const char *p = skip_ws(line);
- 
+
         if (strncmp(p, key, klen) == 0) {
             const char *q = skip_ws(p + klen);
- 
+
             if (*q == '=') {
                 copy_field(out, size, skip_ws(q + 1), "");
                 trim_line(out);
@@ -854,12 +854,12 @@ static int ini_value(const char *path, const char *key, char *out, size_t size)
     fclose(f);
     return 0;
 }
- 
+
 static int find_unit(const char *first_dir, const char *unit, char *out, size_t size)
 {
     const char *dirs[5];
     size_t i;
- 
+
     dirs[0] = first_dir;
     dirs[1] = "/etc/systemd/system";
     dirs[2] = "/run/systemd/system";
@@ -867,7 +867,7 @@ static int find_unit(const char *first_dir, const char *unit, char *out, size_t 
     dirs[4] = "/lib/systemd/system";
     for (i = 0; i < 5; ++i) {
         struct stat st;
- 
+
         join_path(out, size, dirs[i], unit);
         if (stat(out, &st) == 0 && S_ISREG(st.st_mode))
             return 1;
@@ -875,7 +875,7 @@ static int find_unit(const char *first_dir, const char *unit, char *out, size_t 
     out[0] = '\0';
     return 0;
 }
- 
+
 static void scan_timer_dir(struct cron_scan *scan, const char *dir,
                            int user_scope, const char *owner)
 {
@@ -885,7 +885,7 @@ static void scan_timer_dir(struct cron_scan *scan, const char *dir,
     };
     DIR *d = opendir(dir);
     struct dirent *de;
- 
+
     if (d == NULL) {
         if (errno != ENOENT && errno != ENOTDIR)
             add_error(&scan->errors, errno, dir);
@@ -903,12 +903,12 @@ static void scan_timer_dir(struct cron_scan *scan, const char *dir,
         size_t n = strlen(de->d_name);
         size_t k;
         int found;
- 
+
         if (n < 7 || strcmp(de->d_name + n - 6, ".timer") != 0)
             continue;
         join_path(path, sizeof(path), dir, de->d_name);
         ++scan->files_read;
- 
+
         copy_field(sched, sizeof(sched), "(no trigger key)", NULL);
         for (k = 0; keys[k] != NULL; ++k) {
             if (ini_value(path, keys[k], value, sizeof(value))) {
@@ -916,20 +916,20 @@ static void scan_timer_dir(struct cron_scan *scan, const char *dir,
                 break;
             }
         }
- 
+
         if (!ini_value(path, "Unit", unit, sizeof(unit))) {
             copy_field(unit, sizeof(unit), de->d_name, NULL);
             unit[strlen(unit) - 6] = '\0';       /* strip ".timer" */
             strncat(unit, ".service", sizeof(unit) - strlen(unit) - 1);
         }
- 
+
         exec[0] = '\0';
         copy_field(user, sizeof(user), user_scope ? owner : "root", "root");
         found = find_unit(dir, unit, svc, sizeof(svc));
         if (found) {
             char *p;
             char svc_user[USER_SIZE];
- 
+
             ini_value(svc, "ExecStart", exec, sizeof(exec));
             p = exec;
             while (*p != '\0' && strchr("@-:+!", *p) != NULL)
@@ -940,7 +940,7 @@ static void scan_timer_dir(struct cron_scan *scan, const char *dir,
         } else {
             snprintf(exec, sizeof(exec), "(unit file not found: %s)", unit);
         }
- 
+
         e = add_entry(scan, "systemd_timer", path, 0, user, sched, exec, unit, !user_scope);
         if (e != NULL) {
             if (!found)
@@ -953,20 +953,20 @@ static void scan_timer_dir(struct cron_scan *scan, const char *dir,
     }
     closedir(d);
 }
- 
+
 static void scan_user_timers(struct cron_scan *scan)
 {
     static char homes[MAX_HOMES][256];
     size_t nhomes = 0;
     struct passwd *pw;
- 
+
     setpwent();
     while ((pw = getpwent()) != NULL) {
         char dir[PATH_SIZE];
         char name[USER_SIZE];
         size_t i;
         int seen = 0;
- 
+
         if (pw->pw_dir == NULL || pw->pw_dir[0] != '/' || strcmp(pw->pw_dir, "/") == 0)
             continue;
         for (i = 0; i < nhomes; ++i) {
@@ -984,14 +984,14 @@ static void scan_user_timers(struct cron_scan *scan)
     }
     endpwent();
 }
- 
+
 /* ------------------------------------------------------ orchestration */
 static int compare_entries(const void *a, const void *b)
 {
     const struct cron_entry *x = *(const struct cron_entry * const *)a;
     const struct cron_entry *y = *(const struct cron_entry * const *)b;
     int c;
- 
+
     if (x->score != y->score)
         return x->score > y->score ? -1 : 1;
     c = strcmp(x->source, y->source);
@@ -999,18 +999,18 @@ static int compare_entries(const void *a, const void *b)
         return c;
     return x->line - y->line;
 }
- 
+
 static void collect_cron_scan(struct cron_scan *scan)
 {
     memset(scan, 0, sizeof(*scan));
     format_utc_now(scan->started_at, sizeof(scan->started_at));
- 
+
     parse_crontab(scan, "/etc/crontab", "crontab", 1, "root", 1);
- 
+
     {
         DIR *d = opendir("/etc/cron.d");
         struct dirent *de;
- 
+
         if (d == NULL) {
             if (errno != ENOENT)
                 add_error(&scan->errors, errno, "/etc/cron.d");
@@ -1018,7 +1018,7 @@ static void collect_cron_scan(struct cron_scan *scan)
             while ((de = readdir(d)) != NULL) {
                 char path[PATH_SIZE];
                 struct stat st;
- 
+
                 if (de->d_name[0] == '.')
                     continue;
                 join_path(path, sizeof(path), "/etc/cron.d", de->d_name);
@@ -1028,55 +1028,56 @@ static void collect_cron_scan(struct cron_scan *scan)
             closedir(d);
         }
     }
- 
+
     scan_periodic_dir(scan, "/etc/cron.hourly", "hourly");
     scan_periodic_dir(scan, "/etc/cron.daily", "daily");
     scan_periodic_dir(scan, "/etc/cron.weekly", "weekly");
     scan_periodic_dir(scan, "/etc/cron.monthly", "monthly");
     parse_anacrontab(scan, "/etc/anacrontab");
- 
+
     scan_user_crontabs(scan, "/var/spool/cron/crontabs");   /* Debian/Ubuntu */
     scan_user_crontabs(scan, "/var/spool/cron");            /* RHEL/Fedora/Arch (regular files only) */
- 
+
     scan_at_dir(scan, "/var/spool/at");
     scan_at_dir(scan, "/var/spool/atjobs");
     scan_at_dir(scan, "/var/spool/cron/atjobs");
- 
+
     scan_timer_dir(scan, "/etc/systemd/system", 0, "root");
     scan_timer_dir(scan, "/run/systemd/system", 0, "root");
     scan_user_timers(scan);
- 
+
     {
         size_t i;
- 
+
         for (i = 0; i < scan->count; ++i) {
             if (scan->items[i]->score > 0)
                 ++scan->flagged;
         }
     }
-    qsort(scan->items, scan->count, sizeof(scan->items[0]), compare_entries);
+    if (scan->count > 1)
+        qsort(scan->items, scan->count, sizeof(scan->items[0]), compare_entries);
 }
- 
+
 static void free_cron_scan(struct cron_scan *scan)
 {
     size_t i;
- 
+
     for (i = 0; i < scan->count; ++i)
         free(scan->items[i]);
     free(scan->items);
     scan->items = NULL;
     scan->count = scan->cap = 0;
 }
- 
+
 static void count_risk(const struct cron_scan *scan, size_t *high, size_t *med,
                        size_t *low)
 {
     size_t i;
- 
+
     *high = *med = *low = 0;
     for (i = 0; i < scan->count; ++i) {
         int score = scan->items[i]->score;
- 
+
         if (score == 0)
             continue;               /* inventory only, not a finding */
         if (score >= 6)
@@ -1087,12 +1088,12 @@ static void count_risk(const struct cron_scan *scan, size_t *high, size_t *med,
             ++*low;
     }
 }
- 
+
 /* ------------------------------------------------------ JSON output */
 static void json_write_string(FILE *f, const char *s)
 {
     const unsigned char *p = (const unsigned char *)s;
- 
+
     fputc('"', f);
     while (*p != '\0') {
         switch (*p) {
@@ -1114,17 +1115,17 @@ static void json_write_string(FILE *f, const char *s)
     }
     fputc('"', f);
 }
- 
+
 static void write_errors(FILE *f, const struct cron_scan *scan)
 {
     size_t i;
     const struct module_error *err;
- 
+
     if (scan->errors.count == 0) {
         fputs("      \"errors\": [],\n", f);
         return;
     }
- 
+
     fputs("      \"errors\": [\n", f);
     for (i = 0; i < scan->errors.count; ++i) {
         err = &scan->errors.items[i];
@@ -1143,12 +1144,12 @@ static void write_errors(FILE *f, const struct cron_scan *scan)
     }
     fputs("      ],\n", f);
 }
- 
+
 static void write_entry(FILE *f, const struct cron_entry *e, int comma)
 {
     int first = 1;
     int i;
- 
+
     fputs("          {\n", f);
     fputs("            \"id\": ", f);
     json_write_string(f, e->id);
@@ -1166,13 +1167,13 @@ static void write_entry(FILE *f, const struct cron_entry *e, int comma)
         json_write_string(f, e->unit);
     else
         fputs("null", f);
- 
+
     if (e->has_src)
         fprintf(f, ",\n            \"file\": { \"owner_uid\": %d, \"mode\": \"%04o\" }",
                 e->src_uid, e->src_mode);
     else
         fputs(",\n            \"file\": null", f);
- 
+
     if (e->target[0] != '\0') {
         fputs(",\n            \"target\": { \"path\": ", f);
         json_write_string(f, e->target);
@@ -1184,7 +1185,7 @@ static void write_entry(FILE *f, const struct cron_entry *e, int comma)
     } else {
         fputs(",\n            \"target\": null", f);
     }
- 
+
     fprintf(f, ",\n            \"score\": %d, \"severity\": \"%s\", \"issues\": [",
             e->score, severity(e->score));
     for (i = 0; i < ISS_COUNT; ++i) {
@@ -1200,7 +1201,7 @@ static void write_entry(FILE *f, const struct cron_entry *e, int comma)
         {
             /* json_write_string adds quotes; emit the "file:" prefix inside them */
             const unsigned char *p = (const unsigned char *)e->target;
- 
+
             for (; *p != '\0'; ++p) {
                 if (*p == '"' || *p == '\\')
                     fputc('\\', f);
@@ -1217,14 +1218,14 @@ static void write_entry(FILE *f, const struct cron_entry *e, int comma)
         fputc(',', f);
     fputc('\n', f);
 }
- 
+
 static void write_data(FILE *f, const struct cron_scan *scan)
 {
     size_t high, med, low;
     size_t i;
- 
+
     count_risk(scan, &high, &med, &low);
- 
+
     fputs("      \"data\": {\n", f);
     fputs("        \"stats\": {\n", f);
     fprintf(f, "          \"sources_read\": %zu,\n", scan->files_read);
@@ -1233,7 +1234,7 @@ static void write_data(FILE *f, const struct cron_scan *scan)
     fputs("        },\n", f);
     fprintf(f, "        \"risk_summary\": { \"high\": %zu, \"medium\": %zu, \"low\": %zu },\n",
             high, med, low);
- 
+
     if (scan->count == 0) {
         fputs("        \"entries\": []\n", f);
     } else {
@@ -1244,7 +1245,7 @@ static void write_data(FILE *f, const struct cron_scan *scan)
     }
     fputs("      }\n", f);
 }
- 
+
 static void write_block(FILE *f, const struct cron_scan *scan)
 {
     fputs("{\n", f);
@@ -1256,13 +1257,13 @@ static void write_block(FILE *f, const struct cron_scan *scan)
     write_data(f, scan);
     fputs("    }", f);
 }
- 
+
 static char *render_block(const struct cron_scan *scan)
 {
     char *block = NULL;
     size_t len = 0;
     FILE *f = open_memstream(&block, &len);
- 
+
     if (f == NULL)
         return NULL;
     write_block(f, scan);
@@ -1272,12 +1273,12 @@ static char *render_block(const struct cron_scan *scan)
     }
     return block;
 }
- 
+
 static int emit_json(const struct cron_scan *scan, const char *path)
 {
     char *block = render_block(scan);
     int rc;
- 
+
     if (block == NULL) {
         fprintf(stderr, "[-] Failed to render cron_scan JSON block\n");
         return -1;
@@ -1288,102 +1289,26 @@ static int emit_json(const struct cron_scan *scan, const char *path)
     free(block);
     return rc;
 }
- 
-/* ---------------------------------------------------- terminal output */
-static void print_safe(const char *s, size_t max)
-{
-    const unsigned char *p;
-    size_t n = 0;
- 
-    for (p = (const unsigned char *)s; *p && n < max; ++p, ++n) {
-        if (*p >= 0x20 && *p < 0x7f)
-            putchar(*p);
-        else
-            printf("\\x%02x", *p);
-    }
-    if (*p)
-        fputs("...", stdout);
-}
- 
-static void issue_string(unsigned int mask, char *buf, size_t cap)
-{
-    size_t used = 0;
-    int i;
- 
-    buf[0] = '\0';
-    for (i = 0; i < ISS_COUNT; ++i) {
-        int n;
- 
-        if ((mask & (1u << i)) == 0)
-            continue;
-        n = snprintf(buf + used, cap - used, "%s%s", used ? "|" : "", ISSUES[i].tag);
-        if (n < 0 || (size_t)n >= cap - used)
-            break;
-        used += (size_t)n;
-    }
-}
- 
-static void print_results(const struct cron_scan *scan)
-{
-    size_t high, med, low, i;
- 
-    count_risk(scan, &high, &med, &low);
- 
-    printf("========== SCHEDULED TASK SCAN ==========\n");
-    printf("Sources read : %zu\n", scan->files_read);
-    printf("Entries      : %zu  (flagged %zu: high %zu / medium %zu / low %zu)\n",
-           scan->count, scan->flagged, high, med, low);
-    for (i = 0; i < scan->errors.count; ++i)
-        printf("  [%s x%u] %s\n", scan->errors.items[i].code,
-               scan->errors.items[i].count, scan->errors.items[i].target);
- 
-    printf("\nSCORE SEV    KIND           USER         SCHEDULE                   COMMAND  [ISSUES]\n");
-    for (i = 0; i < scan->count; ++i) {
-        const struct cron_entry *e = scan->items[i];
-        char issues[256];
- 
-        issue_string(e->issues, issues, sizeof(issues));
-        printf("[%3d] %-6s %-14s %-12.12s %-26.26s ", e->score, severity(e->score),
-               e->kind, e->user, e->schedule);
-        print_safe(e->command, 70);
-        if (issues[0] != '\0')
-            printf("  [%s]", issues);
-        putchar('\n');
-    }
-    printf("\n");
-}
- 
+
 /* ----------------------------------------------------------- entry points */
 int run_cron_scan_json(const char *path)
 {
     struct cron_scan scan;
     int rc;
- 
+
     if (path == NULL || path[0] == '\0')
         path = OUTPUT_PATH;
- 
+
     collect_cron_scan(&scan);
     rc = emit_json(&scan, path);
     free_cron_scan(&scan);
     return rc;
 }
- 
-void run_cron_scan(void)
-{
-    struct cron_scan scan;
- 
-    collect_cron_scan(&scan);
-    print_results(&scan);
-    if (emit_json(&scan, OUTPUT_PATH) == 0)
-        printf("[+] cron_scan written to %s\n", OUTPUT_PATH);
-    free_cron_scan(&scan);
-}
- 
-#ifdef CRON_SCAN_STANDALONE
+
+/*
 int main(void)
 {
     run_cron_scan();
     return 0;
 }
-#endif
- 
+*/

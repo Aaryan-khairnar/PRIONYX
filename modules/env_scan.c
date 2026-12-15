@@ -1,12 +1,9 @@
 /*
- * env_scan1.c
+ * env_scan.c
  *
- * JSON-output variant of env_scan.c. Enumerates the process environment,
+ * Enumerates the process environment,
  * classifies each variable and writes output.json using the module schema
  * from output.example.json.
- *
- * Build standalone:  gcc -Wall -Wextra -O2 env_scan1.c -o env_scan1
- * Build as a module: gcc -DENV_SCAN1_NO_MAIN -c env_scan1.c
  */
 
 #define _POSIX_C_SOURCE 200809L
@@ -23,7 +20,7 @@
 
 #include "json_output.h"
 
-#define OUTPUT_PATH "../output.json"
+#define OUTPUT_PATH "output.json"
 #define MAX_ENV 200
 #define MAX_ERRORS 16
 
@@ -377,9 +374,9 @@ int run_env_scan_json(const char *path)
     return 0;
 }
 
-#ifndef ENV_SCAN1_NO_MAIN
+/*
 int main(void)
 {
     return (run_env_scan_json(OUTPUT_PATH) == 0) ? 0 : 1;
 }
-#endif
+*/

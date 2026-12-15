@@ -1,3 +1,3 @@
 #pragma once
 
-void run_process_scan();
+int run_process_scan_json(const char *path);

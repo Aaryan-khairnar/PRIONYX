@@ -22,7 +22,7 @@
 #include "file_perm_enum.h"
 #include "json_output.h"
 
-#define OUTPUT_PATH "../output.json"
+#define OUTPUT_PATH "output.json"
 
 /* Keep this module's public symbols separate from the original terminal module. */
 #define file_perm_enum_scan        file_perm_enum1_scan
@@ -501,12 +501,12 @@ int run_file_perm_enum_json(const char *path)
     return rc;
 }
 
-#ifdef FPE_STANDALONE
+/*
 int main(int argc, char **argv)
 {
     int rc;
 
-    if (argc > 1) file_perm_enum_scan_roots((const char *const *)(argv + 1)); /* argv ends in NULL */
+    if (argc > 1) file_perm_enum_scan_roots((const char *const *)(argv + 1)); //argv ends in NULL
     else          file_perm_enum_scan_roots(DEFAULT_ROOTS);
     print_results();
 
@@ -514,4 +514,6 @@ int main(int argc, char **argv)
     file_perm_enum_free();
     return rc == 0 ? 0 : 1;
 }
-#endif
+*/
+
+

@@ -14,7 +14,7 @@
 
 #include "json_output.h"
 
-#define OUTPUT_PATH "../output.json"
+#define OUTPUT_PATH "output.json"
 #define MAX_ERRORS 16
 #define MAX_PROCESSES 8192
 #define MAX_ARGV 32
@@ -967,9 +967,9 @@ int run_process_scan_json(const char *path)
     return rc;
 }
 
-#ifndef PROCESS_SCAN1_NO_MAIN
+/*
 int main(void)
 {
     return run_process_scan_json(OUTPUT_PATH) == 0 ? 0 : 1;
 }
-#endif
+*/

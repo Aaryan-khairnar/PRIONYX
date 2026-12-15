@@ -23,7 +23,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define OUTPUT_PATH "../output.json"
+#define OUTPUT_PATH "output.json"
 #define MAX_GROUPS 250
 #define MAX_ERRORS 16
 
@@ -459,9 +459,9 @@ int run_system_info_json(const char *path)
     return 0;
 }
 
-#ifndef SYSTEM_INFO1_NO_MAIN
+/*
 int main(void)
 {
     return (run_system_info_json(OUTPUT_PATH) == 0) ? 0 : 1;
 }
-#endif
+*/

@@ -1,3 +1,3 @@
 #pragma once
 
-void run_network_scan();
+int run_network_scan_json(const char *path);

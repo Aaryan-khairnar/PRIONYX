@@ -1,3 +1,3 @@
-#pragma once
+# pragma once
 
-void file_perm_enum_scan();
+int run_file_perm_enum_json(const char *path);
